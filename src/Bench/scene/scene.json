@@ -1,0 +1,47 @@
+{
+  "name": "Défilé",
+  "source": "../../Champ/Defile",
+  "units": "metres",
+  "axes": {"right": "+X", "up": "+Y", "forward": "+Z"},
+  "camera": {
+    "eye": [0, 2.05, -7.77],
+    "target": [0, 2.38, 1.4],
+    "up_hint": [0, 1, 0],
+    "tan_half_vertical_fov": 0.445,
+    "vertical_fov_degrees": 47.97812801910478,
+    "horizontal_fov_degrees_16_9": 76.69582539694852,
+    "resolution": [3840, 2160]
+  },
+  "room": {
+    "min": [-7, 0, -8],
+    "max": [7, 7, 8],
+    "floor_y": 0,
+    "back_wall_z": 8,
+    "floor_base_rgb": [0.32, 0.33, 0.36],
+    "wall_base_rgb": [0.34, 0.354, 0.39],
+    "ceiling_display_linear_rgb": [0.018, 0.022, 0.030]
+  },
+  "mesh": {
+    "file": "defile.obj",
+    "mannequins": 17,
+    "vertices": 248222,
+    "normals": 248222,
+    "triangles": 496392,
+    "room_included": false,
+    "backface_culling": false,
+    "diffuse_base_rgb": [0.79, 0.79, 0.79]
+  },
+  "lighting": {
+    "file": "lights.csv",
+    "time_seconds": 24,
+    "count": 4096,
+    "activation": "rank < M",
+    "accent_ranks": [0, 1, 2, 3, 4, 5, 6, 7],
+    "groupMode": 0,
+    "uniformPower": 0,
+    "intensity": "linear RGB, fixed per lamp, no gamma or display gain",
+    "direct_irradiance": "rgb * max(0, dot(N, L)) * visibility / max(0.001, distance_squared)",
+    "compressed_projections": 136,
+    "exhaustive_projections": 4096
+  }
+}

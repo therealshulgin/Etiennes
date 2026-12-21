@@ -1,0 +1,1256 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3080 Laptop GPU",
+  "signatures": {
+    "ChampStudio.exe": "afbd76446c9c0b957671735c3b9c7f12232d30119a8e50ea27cff69b9ff37722",
+    "ombre0.bin": "d8ad4de2b01cb635efbd1fcb1d17cf371f90b09c64aa2b64f21fd01801eea863",
+    "ombre1.bin": "15a10364977ac6a136dd9ec8f7c6ea1e7bc325ce778fce44cfdfd69f8f63a68b",
+    "ombre2.bin": "c80d0e436299119136007e27a4e71ca1bcd9554cdba313ed9e5b667c8cb7aa31",
+    "ombre3.bin": "b8e293d9bf456185c60d24af20d691947ee295d346d9b1bdf8687d446d918c7c",
+    "placement.txt": "ac3fe9a4aab7e4542ff92d925d65a4f6dcc476eb1b5090821c1404d470460cb5",
+    "pose0.bin": "5d51a9b904340535f1a7d543b80b55c93d7da8b24d802d7764934a5cc46658e7",
+    "pose1.bin": "e2d991ef4f7702e536c2fc6ee91d3baf00b362ebb6aba0acd704006d20c4461c",
+    "pose2.bin": "e914cac892105123d27f75f9faedc11acafe9ea67eb3dd100ba1509da931a3f8",
+    "pose3.bin": "1e4cbee15bcab0639ff3cfb27c98c2cf4c8973b02a1ba2be9131162803eed9fb",
+    "shaders/Afficher.cso": "a350b9b9fcd3654c70dab39d2e013dc2a73f41dbbae8799567954849fd6d8f73",
+    "shaders/Cinema.cso": "43453bab355c8db6a69580028c1322290da2a402b7e7ab359951effc0b8aa9da",
+    "shaders/DetailDirect.cso": "e2e27a87e7bcfc02733137b936c4cabebc44f8c1480035a8c9b6e836f4f57a79",
+    "shaders/DetailFilm.cso": "528b1afaf243fc0cc80f8da51d412f70c8a2b590adce4e9ff149c1eeba148fab",
+    "shaders/DetailOmbre.cso": "366ab7d5b19aa4e0b720df0862ed77e8841f6e60bda32181aaddae33b58c4e4b",
+    "shaders/Direct.cso": "dd3d03dedd63d2d16c2ec5078cf9d733c9b60b70c34e2e3c65101232dbc43a71",
+    "shaders/FastAfficher.cso": "43fc8b75be7b10c7257040fe30c59d6e9b80de3ff8de1c9b8a7e60b64ef792e1",
+    "shaders/FastDirect.cso": "50d00e3dcba4776cf61e89e7426db93cca26c249abde2e6cbab4906427168b7a",
+    "shaders/FastIntegrer.cso": "b273014a35b244f8488a17734faa7cbeefdead59933afed55eabdd8ba0413ed7",
+    "shaders/FastRendre.cso": "43adcb613dd50bb386af713542eda5ab8ecbb9f72ad42c48c6aea6e42a10ddc8",
+    "shaders/Integrer.cso": "92129ae9f14956581faba280b4c22688618b14e294331e78365e6a26640315f1",
+    "shaders/LeanRendre.cso": "19dcba0767236827ccdbb19ec109135b67722a2197dbc7ff7d1792c25c591887",
+    "shaders/Mask.cso": "482f3197dc3df7812d4e4bca5c9b9d9906e4d9698dee17c31aead2e54168ddef",
+    "shaders/Ombre.cso": "9988f52a2f1ded76d84a9f104e663839a2facf80b54181850374330278ca9237",
+    "shaders/Porcelaine.cso": "d72df6c2c3fc76e8f7af545de6674b3b9e635365cd39af02f4a1b57c85d40f3e",
+    "shaders/Project.cso": "fb1745780660795672c1f14f9ff77320323ee2ad9456c48cd1d40019ed7cd441",
+    "shaders/Rendre.cso": "f445aa7a885d25d9bf2c9a0ac062d937edd0b81b75f54ae7438fbfc9530ba756",
+    "shaders/Silhouette.cso": "306d3efb5debade35332ae5d78b80366d24baec0118ba4d46c3b23ad71add80a"
+  },
+  "runs": [
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "standard",
+        "mask": 4,
+        "lights": 4096,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 1,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:13:38.467495+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "65.19",
+        "clocks.current.graphics": "990",
+        "power.draw": "27.55",
+        "utilization.gpu": "0",
+        "memory.used": "1706"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "69.78",
+        "clocks.current.graphics": "990",
+        "power.draw": "69.04",
+        "utilization.gpu": "100",
+        "memory.used": "1706"
+      },
+      "csv": "c79c75a4ccb4ca09a4d411db1c2a6b70866edb0b4b1d621618fda86e7c6c0a85"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "detail",
+        "mask": 20,
+        "lights": 4096,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 1,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:13:41.978557+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "67.44",
+        "clocks.current.graphics": "990",
+        "power.draw": "42.88",
+        "utilization.gpu": "2",
+        "memory.used": "1706"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "70.34",
+        "clocks.current.graphics": "990",
+        "power.draw": "60.53",
+        "utilization.gpu": "52",
+        "memory.used": "1706"
+      },
+      "csv": "f256f86f71ad4939dfa171a00a0db8192e1cf06cbb9ba5685a8916198605bf02"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "detail",
+        "mask": 20,
+        "lights": 128,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 1,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:13:44.862420+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "70.34",
+        "clocks.current.graphics": "990",
+        "power.draw": "60.53",
+        "utilization.gpu": "52",
+        "memory.used": "1706"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "70.19",
+        "clocks.current.graphics": "975",
+        "power.draw": "65.95",
+        "utilization.gpu": "100",
+        "memory.used": "1706"
+      },
+      "csv": "583e5c879db6f4b4ffdaa173bd4a5ce8f460e63fbdb7c9abbbbbcdc6d7ca8e05"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "standard",
+        "mask": 4,
+        "lights": 128,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 1,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:13:47.646724+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "70.19",
+        "clocks.current.graphics": "975",
+        "power.draw": "65.95",
+        "utilization.gpu": "100",
+        "memory.used": "1706"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "71.31",
+        "clocks.current.graphics": "975",
+        "power.draw": "71.23",
+        "utilization.gpu": "95",
+        "memory.used": "1706"
+      },
+      "csv": "24b0727981240fefe161b0caea72ec49e3871de8905490cbd2d25e524e7de172"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "standard",
+        "mask": 4,
+        "lights": 2048,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 1,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:13:49.434498+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "71.31",
+        "clocks.current.graphics": "975",
+        "power.draw": "71.23",
+        "utilization.gpu": "95",
+        "memory.used": "1706"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "71.31",
+        "clocks.current.graphics": "975",
+        "power.draw": "68.13",
+        "utilization.gpu": "100",
+        "memory.used": "1706"
+      },
+      "csv": "784e3aa3ef238b26f281465fb4ac77804116473a4742bd799da4afeedf3ddb5d"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "detail",
+        "mask": 20,
+        "lights": 2048,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 1,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:13:51.453532+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "68.91",
+        "clocks.current.graphics": "975",
+        "power.draw": "57.66",
+        "utilization.gpu": "1",
+        "memory.used": "1706"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "71.31",
+        "clocks.current.graphics": "975",
+        "power.draw": "63.87",
+        "utilization.gpu": "100",
+        "memory.used": "2080"
+      },
+      "csv": "6497fc49ebae958f12831dd60963e199ecc0f67b725ce2235bed885ec428b985"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "detail",
+        "mask": 20,
+        "lights": 256,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 1,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:13:54.546378+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "70.16",
+        "clocks.current.graphics": "975",
+        "power.draw": "46.42",
+        "utilization.gpu": "44",
+        "memory.used": "2080"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "71.91",
+        "clocks.current.graphics": "975",
+        "power.draw": "65.86",
+        "utilization.gpu": "100",
+        "memory.used": "2080"
+      },
+      "csv": "9a25627e3246739da88d4f605a11ca5b5796c31dbf13a8ad3c9f2e94c732e73c"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "standard",
+        "mask": 4,
+        "lights": 256,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 1,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:13:57.267065+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "70.88",
+        "clocks.current.graphics": "975",
+        "power.draw": "31.05",
+        "utilization.gpu": "4",
+        "memory.used": "2080"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "72.53",
+        "clocks.current.graphics": "975",
+        "power.draw": "60.07",
+        "utilization.gpu": "45",
+        "memory.used": "1923"
+      },
+      "csv": "e73bc7050d97e5cc7f8f790fb32bc26f989672b8d88335ef28ba22cb161ca9ac"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "standard",
+        "mask": 4,
+        "lights": 512,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 1,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:13:58.849904+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "72.53",
+        "clocks.current.graphics": "975",
+        "power.draw": "60.07",
+        "utilization.gpu": "45",
+        "memory.used": "1923"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "72.62",
+        "clocks.current.graphics": "975",
+        "power.draw": "60.28",
+        "utilization.gpu": "100",
+        "memory.used": "1699"
+      },
+      "csv": "b6c3f12217077a392093c7447e8de7500f9d9c387eba6cc4fc44db2aa7fb1234"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "detail",
+        "mask": 20,
+        "lights": 512,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 1,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:00.476039+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "70.59",
+        "clocks.current.graphics": "975",
+        "power.draw": "31.62",
+        "utilization.gpu": "4",
+        "memory.used": "1699"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "72.84",
+        "clocks.current.graphics": "975",
+        "power.draw": "65.37",
+        "utilization.gpu": "91",
+        "memory.used": "1866"
+      },
+      "csv": "e345996843a76b452f3bce0da1e4ea89be76e7494fb708d3c6c18b44a12c9a84"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "detail",
+        "mask": 20,
+        "lights": 1,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 1,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:03.457142+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "70.44",
+        "clocks.current.graphics": "975",
+        "power.draw": "58.18",
+        "utilization.gpu": "8",
+        "memory.used": "1866"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "72.47",
+        "clocks.current.graphics": "975",
+        "power.draw": "65.92",
+        "utilization.gpu": "13",
+        "memory.used": "1935"
+      },
+      "csv": "b45b83842dbe723bdc162203273be7037c95786ad7570568d7b75728e1ea6ec5"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "standard",
+        "mask": 4,
+        "lights": 1,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 1,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:05.801141+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "72.47",
+        "clocks.current.graphics": "975",
+        "power.draw": "65.92",
+        "utilization.gpu": "13",
+        "memory.used": "1935"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "73.56",
+        "clocks.current.graphics": "975",
+        "power.draw": "68.48",
+        "utilization.gpu": "83",
+        "memory.used": "1927"
+      },
+      "csv": "8470b2c4fdb59a68a28e8bfd3d7a78d64169559b1933b432aae082901d14bf4c"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "standard",
+        "mask": 4,
+        "lights": 1024,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 1,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:07.380155+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "73.56",
+        "clocks.current.graphics": "975",
+        "power.draw": "68.48",
+        "utilization.gpu": "83",
+        "memory.used": "1927"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "73.75",
+        "clocks.current.graphics": "975",
+        "power.draw": "70.87",
+        "utilization.gpu": "100",
+        "memory.used": "1858"
+      },
+      "csv": "daed74b72b22343a4080dba9f12a6c8c801d6d2a1f83bc8d48c8d1ac0bc7fad2"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "detail",
+        "mask": 20,
+        "lights": 1024,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 1,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:09.189849+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "73.75",
+        "clocks.current.graphics": "975",
+        "power.draw": "70.87",
+        "utilization.gpu": "100",
+        "memory.used": "1858"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "72.47",
+        "clocks.current.graphics": "975",
+        "power.draw": "63.50",
+        "utilization.gpu": "87",
+        "memory.used": "1922"
+      },
+      "csv": "12b9ffa874fbdacb6a261bca520411d4c6172f93cf9b6a05e1565e610e99a7a4"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "cinema",
+        "mask": 52,
+        "lights": 4096,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 1,
+        "time": 0,
+        "step": 0.42857142857142855,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:12.087672+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "72.47",
+        "clocks.current.graphics": "975",
+        "power.draw": "63.50",
+        "utilization.gpu": "87",
+        "memory.used": "1922"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "73.41",
+        "clocks.current.graphics": "975",
+        "power.draw": "65.47",
+        "utilization.gpu": "100",
+        "memory.used": "1753"
+      },
+      "csv": "aad01fcfa19e9a98d3eb528894895b750f75c2f50be0a8eb298c1231ff2c840f"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "cinema",
+        "mask": 52,
+        "lights": 4096,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 2,
+        "time": 0,
+        "step": 0.42857142857142855,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:15.112441+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "73.41",
+        "clocks.current.graphics": "975",
+        "power.draw": "65.47",
+        "utilization.gpu": "100",
+        "memory.used": "1753"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "74.06",
+        "clocks.current.graphics": "975",
+        "power.draw": "65.77",
+        "utilization.gpu": "100",
+        "memory.used": "1744"
+      },
+      "csv": "335e5899d3f07b905b21b3a2396d0f3c040d33a51f588fc517b905235ca44426"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "detail",
+        "mask": 20,
+        "lights": 1024,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 2,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:18.094376+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "74.06",
+        "clocks.current.graphics": "975",
+        "power.draw": "65.77",
+        "utilization.gpu": "100",
+        "memory.used": "1744"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "74.88",
+        "clocks.current.graphics": "975",
+        "power.draw": "66.36",
+        "utilization.gpu": "100",
+        "memory.used": "1821"
+      },
+      "csv": "b59db5a2c3607626103d53a5cfc1beb4faba9507db7cdc5ac7b1cc34ec9bfa00"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "standard",
+        "mask": 4,
+        "lights": 1024,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 2,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:20.878162+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "74.88",
+        "clocks.current.graphics": "975",
+        "power.draw": "66.36",
+        "utilization.gpu": "100",
+        "memory.used": "1821"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "75.28",
+        "clocks.current.graphics": "975",
+        "power.draw": "75.36",
+        "utilization.gpu": "100",
+        "memory.used": "1821"
+      },
+      "csv": "87282844f6ce6d444cfd4fa0f05e5a8c95c2d8f3b39e029e5318ff222599301f"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "standard",
+        "mask": 4,
+        "lights": 1,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 2,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:22.635439+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "75.28",
+        "clocks.current.graphics": "975",
+        "power.draw": "75.36",
+        "utilization.gpu": "100",
+        "memory.used": "1821"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "75.34",
+        "clocks.current.graphics": "975",
+        "power.draw": "72.24",
+        "utilization.gpu": "100",
+        "memory.used": "1722"
+      },
+      "csv": "e2e02375a739a9a234f50c0383ba6d9d725773113518bfaa37a767fe2d882bdb"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "detail",
+        "mask": 20,
+        "lights": 1,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 2,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:24.211374+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "73.34",
+        "clocks.current.graphics": "975",
+        "power.draw": "32.05",
+        "utilization.gpu": "8",
+        "memory.used": "1775"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "75.34",
+        "clocks.current.graphics": "975",
+        "power.draw": "74.81",
+        "utilization.gpu": "100",
+        "memory.used": "1848"
+      },
+      "csv": "15e5ada872483d83491c2c7ce00c9ec934bd1a882671e28956026183ed41a878"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "detail",
+        "mask": 20,
+        "lights": 512,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 2,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:26.460985+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "72.94",
+        "clocks.current.graphics": "975",
+        "power.draw": "43.45",
+        "utilization.gpu": "5",
+        "memory.used": "1848"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "75.41",
+        "clocks.current.graphics": "975",
+        "power.draw": "67.07",
+        "utilization.gpu": "100",
+        "memory.used": "1865"
+      },
+      "csv": "446ded34106bc7ce0180b258d8c8289c5f07f0e73ca6d962773865a276ff360a"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "standard",
+        "mask": 4,
+        "lights": 512,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 2,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:29.272021+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "73.53",
+        "clocks.current.graphics": "975",
+        "power.draw": "60.15",
+        "utilization.gpu": "3",
+        "memory.used": "1865"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "73.88",
+        "clocks.current.graphics": "975",
+        "power.draw": "63.19",
+        "utilization.gpu": "41",
+        "memory.used": "1850"
+      },
+      "csv": "a766c70387fc8fa1b6e54a0b8c0d854242896b558a14e5f1fdace2bc372ef21e"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "standard",
+        "mask": 4,
+        "lights": 256,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 2,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:31.154952+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "73.88",
+        "clocks.current.graphics": "975",
+        "power.draw": "63.19",
+        "utilization.gpu": "41",
+        "memory.used": "1850"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "75.75",
+        "clocks.current.graphics": "975",
+        "power.draw": "72.57",
+        "utilization.gpu": "100",
+        "memory.used": "1845"
+      },
+      "csv": "49fd904d84e20a8b808c25b8b6f467edd36e5bc52d4cb9c4429f76500d638e88"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "detail",
+        "mask": 20,
+        "lights": 256,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 2,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:32.768408+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "74.91",
+        "clocks.current.graphics": "975",
+        "power.draw": "63.42",
+        "utilization.gpu": "4",
+        "memory.used": "1845"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "75.69",
+        "clocks.current.graphics": "975",
+        "power.draw": "67.02",
+        "utilization.gpu": "100",
+        "memory.used": "1841"
+      },
+      "csv": "537ae8039065bda9a2b2a583519afab27610f3fdf9cb89f36e5ac6eb5309941d"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "detail",
+        "mask": 20,
+        "lights": 2048,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 2,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:35.514764+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "73.66",
+        "clocks.current.graphics": "975",
+        "power.draw": "63.64",
+        "utilization.gpu": "7",
+        "memory.used": "1841"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "76.06",
+        "clocks.current.graphics": "975",
+        "power.draw": "66.47",
+        "utilization.gpu": "100",
+        "memory.used": "1844"
+      },
+      "csv": "bba98738deece6d3439c08b0e65641ad5f422f4f69c378542cc9765a990ea212"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "standard",
+        "mask": 4,
+        "lights": 2048,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 2,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:38.478362+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "73.91",
+        "clocks.current.graphics": "975",
+        "power.draw": "60.66",
+        "utilization.gpu": "6",
+        "memory.used": "1844"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "76.56",
+        "clocks.current.graphics": "975",
+        "power.draw": "69.29",
+        "utilization.gpu": "100",
+        "memory.used": "1809"
+      },
+      "csv": "7d6e3282c5fc6a6255430fac7093cfd2246d0c264ec4e5b57de693ba5dd4c412"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "standard",
+        "mask": 4,
+        "lights": 128,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 2,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:40.457998+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "76.56",
+        "clocks.current.graphics": "975",
+        "power.draw": "69.29",
+        "utilization.gpu": "100",
+        "memory.used": "1789"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "75.59",
+        "clocks.current.graphics": "975",
+        "power.draw": "64.76",
+        "utilization.gpu": "78",
+        "memory.used": "1786"
+      },
+      "csv": "b9c6323397637dce08720415d57e6d2b2bf1b2163aa9351f89db0d8f804912ec"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "detail",
+        "mask": 20,
+        "lights": 128,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 2,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:42.066165+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "75.59",
+        "clocks.current.graphics": "975",
+        "power.draw": "64.76",
+        "utilization.gpu": "78",
+        "memory.used": "1786"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P5",
+        "temperature.gpu": "74.56",
+        "clocks.current.graphics": "975",
+        "power.draw": "65.35",
+        "utilization.gpu": "37",
+        "memory.used": "1791"
+      },
+      "csv": "83cd9ecc67f0a1ea4b9deb009ee753f23bb5b14b75cb804d2d0183652c67fd88"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "detail",
+        "mask": 20,
+        "lights": 4096,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 2,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:44.831746+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P5",
+        "temperature.gpu": "74.56",
+        "clocks.current.graphics": "975",
+        "power.draw": "65.35",
+        "utilization.gpu": "37",
+        "memory.used": "1791"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "76.41",
+        "clocks.current.graphics": "975",
+        "power.draw": "66.53",
+        "utilization.gpu": "100",
+        "memory.used": "1851"
+      },
+      "csv": "f1081327bb626546043e01b25218ead22ea1d42fb3efcb24062fabd8ac418224"
+    },
+    {
+      "case": {
+        "stage": "studio",
+        "mode": "standard",
+        "mask": 4,
+        "lights": 4096,
+        "depth": 3,
+        "width": 3840,
+        "height": 2160,
+        "trial": 2,
+        "time": 24,
+        "step": 0,
+        "frames": 140,
+        "warmup": 64,
+        "image": false,
+        "flags": []
+      },
+      "utc": "2026-12-20T20:14:48.277099+00:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "74.31",
+        "clocks.current.graphics": "975",
+        "power.draw": "60.53",
+        "utilization.gpu": "5",
+        "memory.used": "1852"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driver_version": "621.24",
+        "pstate": "P3",
+        "temperature.gpu": "75.19",
+        "clocks.current.graphics": "975",
+        "power.draw": "63.88",
+        "utilization.gpu": "36",
+        "memory.used": "1850"
+      },
+      "csv": "3dcc9c40ca4166d217ad5f077d4838f17cc0e6c63d235d3b62c8c96684df3e5e"
+    }
+  ],
+  "captures": {
+    "still-studio-m4-3840-512-q1-r1-s10.png": "e29bd07f96198c72a3fdcc35d2dc91f275e12b598a599302a694bb08a3be4c97",
+    "still-studio-m20-3840-512-q1-r1-s10.png": "ef457aad99e9c65a3ef948467f2f089fdf9633d0eb3d2096c92dad0a04c60a63",
+    "still-studio-m36-3840-4096-q1-r1-s0.png": "143b55b1164b7dabe74a00a536b1530048bffe7fa921261ab719ac99fd17e9d0",
+    "still-studio-m52-3840-4096-q1-r1-s0.png": "4c1dce7b44376221c6e9c49a3f845b9c900984009a13bdfc0e9a37d677a59b42",
+    "still-studio-m52-3840-4096-q1-r1-s16.png": "7904c5a325c5479597f145125b6da1adc27c66cf070951c4a666542431f80188",
+    "still-studio-m52-3840-4096-q1-r1-s30.png": "a70649d3feaea9eb67ac27ea87edf7a4c28f95d7b49cc299b03e6b4a23654062",
+    "still-studio-m52-3840-4096-q1-r1-s46.png": "580cf04457688dc47046060d808b85eca26f9eabb5a02ddea2f31249ef01b3cf",
+    "still-studio-m52-3840-4096-q1-r1-s60.png": "4c1dce7b44376221c6e9c49a3f845b9c900984009a13bdfc0e9a37d677a59b42",
+    "still-studio-m20-3840-4096-q1-r1-s24.png": "0ec672573328a6224321026a619446bceedf4d516872896a1e611d8e8435c08f"
+  },
+  "art": {
+    "body-after.png": "58d8b326d89cba09deb5d7230c99a40390ae44e84b27a97d64babe3ff8bc2778",
+    "body-before.png": "becd3453f7b3e6ee225bf63bf914a81367357c18f4b65905e5cb2397f6200881",
+    "cinema-0.jpg": "e6b4f9f8f22898fce7d7571a937dea258bb3b3841bee50aa8647300c94795b30",
+    "cinema-16.jpg": "4c8d6c5fd92ecda1eab8c9a88c9687f8ec724037ba3c92fcd64b09b8b91bb7ba",
+    "cinema-30.jpg": "0af7d66824893316267463b8a03aded651e27b6c9663ed719d074aa105c2d71a",
+    "cinema-46.jpg": "91cb05d8c4a4436b3e9be73a683206bb11a8dacb6c37b5ddccdce8888a6029a3",
+    "floor-after.png": "83ea7d1ade5438bf1d03d8f45801af81221ddfd0a696e6153adf4abe97615997",
+    "floor-before.png": "dcc4c3407ef5600f3c6fc1ddf7eee2ec48c6b8c30be14182b19f84c8df93cabe"
+  }
+}

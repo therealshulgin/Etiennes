@@ -1,0 +1,9 @@
+# Preserve the exact bytes used for benchmark, shader and scene audits.
+* -text
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.pdf binary
+*.wav binary
+*.bin binary
+*.obj binary

@@ -1,0 +1,66 @@
+Champ 02  /  4,096-light follow-up runs
+NVIDIA GeForce RTX 3080 Laptop GPU  /  driver 621.24
+64 warm-up and 140 recorded frames per renderer. Each has one run.
+GPU MS uses DXR queue ticks or full Unreal RHI frame cycles.
+Summary pass columns report medians. FPS is the reciprocal of frame time only.
+SHA-256 digests identify the source captures. Raw machine-specific logs remain local.
+
+pt  /  2026-12-20T19:55:46.252445+00:00
+GPU NVIDIA GeForce RTX 3080 Laptop GPU D3D12 DXR 1.1
+vertices=248222 triangles=496392 lights=4096
+input=3840x2160 output=3840x2160 bounces=1 warmup=64 frames=140 rr=0 accumulate=0 seed=1729 frequency_hz=1000000000
+f2591c0c846af40749ab4d04c36671566e6139b5411d2f2a05a9391a568cd93f  pt-4096.csv
+3429b6f00e27b555d8be70476f83a7f05d47ef31d06ac40e80db835840472c2d  pt-4096.json
+86705b3dcbf56b3caaffd1a74e459c9038ed3f96694a3db3f9ff6c1330048334  pt-4096.log
+98935d35857d9251d2e8369bcd4c3ca8c41af810f911bc07c1d71f46c4b31049  pt-4096.png
+
+quality  /  2026-12-20T19:55:54.053834+00:00
+GPU NVIDIA GeForce RTX 3080 Laptop GPU D3D12 DXR 1.1
+vertices=248222 triangles=496392 lights=4096
+input=2560x1440 output=3840x2160 bounces=1 warmup=64 frames=140 rr=1 accumulate=0 seed=1729 frequency_hz=1000000000
+NGX DLSSD available=1 requested=2560x1440 output=3840x2160 optimal=2560x1440 queried=1
+NGX module=nvngx_dlssd.dll version=310.9.16.0
+NGX successful_evaluations=204
+f8cb230769cee424e2736f2aba6792260c7c64297389a094d47dd3e5fc134a69  quality-4096.csv
+3b9209efdcef75c99e3e6cd9b2f3084de9124e26a68281c0d18e924a1fe88cc6  quality-4096.json
+ff226904ed9a904761c0cf4589d63028c33d972a6d052025d94b04264da6f7c7  quality-4096.log
+347aebda13f7dfb8b7bd188d891c8a7aec012877e1622e7149c4779f25451791  quality-4096.png
+
+ue  /  DX12Study4096
+Engine Version: 5.8.2-56702186
+gpu="NVIDIA GeForce RTX 3080 Laptop GPU"
+gpudriver="621.24"
+Chosen D3D12 Adapter Id = 0
+shaderplatform="PCD3D_SM6"
+Camera eye_cm=X=-777.000 Y=0.000 Z=205.000 pitch=2.06101 horizontal_FOV=76.69582 PP_MegaLights=1
+OBJ vertices=248222 normals=248222 faces=496392
+Registered 4096 movable point lights, allow_mega=4096, cast_shadows=4096, attenuation_cm=5000
+Begin profile viewport=3840x2160 rayTracing=1 warmup=64 frames=140
+CullLights 60x34x32 NumLights 4096 NumCaptures 0
+GenerateSamples DownsampleFactor:2x2 SamplesPerPixel:2x2
+HardwareRayTraceLightSamples Inline FarField:0 HairVoxel:0
+Finished DX12Study4096 GPU stream samples=140 disjoint=0
+r.MegaLights.HardwareRayTracing=1
+r.MegaLights.HardwareRayTracing.Inline=1
+r.MegaLights.DownsampleMode=2
+r.MegaLights.NumSamplesPerPixel=4
+r.MegaLights.EnableForProject=1
+r.MegaLights.Allowed=1
+r.RayTracing=1
+r.RayTracing.Geometry.ProceduralMeshes=1
+r.ScreenPercentage=100
+r.SecondaryScreenPercentage.GameViewport=100
+r.DynamicRes.OperationMode=0
+r.DynamicGlobalIlluminationMethod=0
+r.ReflectionMethod=0
+r.AntiAliasingMethod=2
+r.VSync=0
+r.GPUCsvStatsEnabled=1
+RHI cycles use the Windows 10 MHz performance counter.
+The CSV scope series has its own sample order. Matching indices need not be the same frame.
+GPU/MegaLights retained zero readings at zero-based indices [139].
+GPU/LightGrid retained zero readings at zero-based indices [139].
+572e600725d47953b3c631f8536054da09ff73c0258435dfc7437db2764011b4  DX12Study4096_gpu.csv
+1d4ff303d794541b91c77be46d035b8992c24210e7321e16b69d35660d590271  DX12Study4096.csv
+5fe93dc4ab86348676c2e2794d82387dd2cc0e351d4a1522c40278f8e06e81b9  DX12Study4096.log
+fefc20d29648ebd3d591ce1778b97aeddcd7a506a9793a47eede4d2d616af17b  DX12Study4096.png

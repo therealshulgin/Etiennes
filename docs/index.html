@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Etienne's</title>
+  <link rel="canonical" href="https://therealshulgin.github.io/Etiennes/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://therealshulgin.github.io/Etiennes/">
+  <meta property="og:title" content="Etienne's — Défilé">
+  <meta property="og:description" content="4,096 moving lights. Seventeen figures. Watch the 60-second film, compare 4K shadows and explore frame timings on two GPUs.">
+  <meta property="og:image" content="https://therealshulgin.github.io/Etiennes/studio/prism-4090.jpg">
+  <meta property="og:image:alt" content="Warm light falls from a moving canopy over seventeen figures and a mirrored floor.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Etienne's is a real-time lighting method. Compare two builds in a 4K gallery under 4,096 moving lamps. Inspect direct GPU timings, offscreen throughput, a fresh path tracing run and RGB checks.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23e74720' stroke-width='3' d='M16 1v10m0 10v10M1 16h10m10 0h10M5 5l7 7m8 8 7 7M5 27l7-7m8-8 7-7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data/results.js"></script>
+  <script defer src="study.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#desktop">Skip to measurements</a>
+<svg class="defs" aria-hidden="true"><symbol id="sun" viewBox="0 0 32 32"><path stroke="currentColor" stroke-width="3" d="M16 1v10m0 10v10M1 16h10m10 0h10M5 5l7 7m8 8 7 7M5 27l7-7m8-8 7-7"/></symbol></svg>
+<header class="wrap head">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#sun"/></svg>CHAMP<span>12</span></a>
+  <nav aria-label="Study sections">
+    <a href="#desktop">RTX 4090</a><a href="#prism-time">Paired test</a><a href="#laptop">Laptop</a><a href="#prism-check">Pixel checks</a><a href="#study02">Study 02</a><a href="#compare">Renders</a><a href="#studio">Shadows</a>
+  </nav>
+  <div class="top-links"><a class="pdf" href="field-notes.pdf">PDF <span>↗</span></a>
+    <a class="pdf" href="https://github.com/therealshulgin/Etiennes">GitHub <span>↗</span></a></div>
+</header>
+<main>
+  <div class="wrap">
+
+    <article id="prism" aria-labelledby="p-name">
+      <div class="intro">
+        <div>
+          <p class="kicker">Défilé &nbsp; / &nbsp; Rendering study 03</p>
+          <h1 id="p-name"><em>Etienne's</em></h1>
+          <p class="method-sub">A real-time lighting method for thousands of moving lamps.</p>
+        </div>
+        <div class="lead">
+          <p>With 4,096 lights at native 4K, Etienne's took 1.123 ms on the RTX 4090. At this fixed pose, median GPU time fell by 28.16% compared with the reference build.</p>
+          <p>Watch the shadows move across seventeen figures in a minute of changing light. The reference build, Studio, and the optimized build, Prism, matched pixel for pixel throughout the film.</p>
+          <a class="jump" href="#desktop">Compare GPU times <span>↓</span></a>
+          <a class="jump" href="#film">Watch the film <span>↓</span></a>
+        </div>
+      </div>
+      <div class="p-cover">
+        <video id="film" controls playsinline preload="none" width="1920" height="1080"
+          poster="studio/cinema-30.jpg" aria-label="Défilé, a 60-second lighting sequence on RTX 4090, music without dialogue. The counter shows offscreen throughput.">
+          <source src="studio/Etiennes-4090-1080p60.mp4" type="video/mp4">
+          <a href="studio/Etiennes-4090-1080p60.mp4">Play the 60-second film</a>
+        </video>
+        <aside aria-label="Prism offscreen throughput and 4K image checks">
+          <h4>Défilé &nbsp; / &nbsp; RTX 4090</h4>
+          <div><strong>796.49<small> FPS</small></strong><span>Offscreen · Full Cinema replay</span></div>
+          <div><strong>5,665<small> / 5,665</small></strong><span>RGB matches with Studio at 4K</span></div>
+          <a class="jump" href="#prism-check">See the image checks <span>↓</span></a>
+        </aside>
+      </div>
+      <div class="caption film-caption"><span>Défilé · 60 seconds · 1080p60 playback</span>
+        <span><a href="studio/Etiennes-4090-1080p60.mp4" download>1080p ↓</a><a href="https://github.com/therealshulgin/Etiennes/releases/download/defile/Etiennes-Defile-4K60.mp4">4K60 · 630 MB ↓</a><a href="#replay">FPS explained ↓</a></span>
+      </div>
+
+      <section id="desktop" aria-labelledby="desktop-title">
+        <div class="eyebrow"><span>RTX 4090 / Fixed scene</span><span>4,096 lights · 3,840 × 2,160</span></div>
+        <div class="two"><h2 id="desktop-title">One view,<br><em>five timings.</em></h2>
+          <p>The first three rows time the current offscreen renderers at the fixed 24-second pose. The last two come from Study 02 on the same RTX 4090. NVIDIA Ray Reconstruction (RR) Quality takes a 2,560 × 1,440 input to 4K. Unreal’s timer covers its entire RHI GPU frame with MegaLights. That wider interval includes work beyond lighting.</p></div>
+        <div class="scroll" tabindex="0" role="region" aria-label="RTX 4090 current detailed results and earlier RR and engine timings"><table><thead><tr><th scope="col">4,096 lights · 4K</th><th scope="col">Study</th><th scope="col">Frames</th><th scope="col">Median ms</th><th scope="col">P95 ms</th><th scope="col">GPU-equiv. FPS</th></tr></thead><tbody><tr class="selected"><th scope="row">Prism · Detail</th><td>03 · current</td><td>280</td><td>1.1233</td><td>1.4653</td><td>890.21</td></tr><tr><th scope="row">Studio · Detail</th><td>03 · current</td><td>280</td><td>1.5636</td><td>1.9220</td><td>639.53</td></tr><tr><th scope="row">Raw DXR · 1 spp</th><td>03 · current</td><td>280</td><td>1.2749</td><td>1.6691</td><td>784.39</td></tr><tr><th scope="row">DXR + RR Quality</th><td>02 · earlier</td><td>280</td><td>4.4027</td><td>6.4102</td><td>227.13</td></tr><tr><th scope="row">UE 5.8.2 · RHI frame</th><td>02 · earlier</td><td>140</td><td>13.1162</td><td>14.7281</td><td>76.24</td></tr></tbody></table></div>
+        <p class="fine">GPU-equivalent FPS is 1,000 divided by the unrounded median GPU time in milliseconds. P95 gives the GPU time at the 95th percentile, using nearest rank. <a href="#desktop02">Earlier desktop results ↘</a></p>
+        <div class="scope-notes">
+          <div><h3>Prism and Studio</h3><p>Etienne's is a real-time lighting method. Studio and Prism are the two versions compared here. In the Défilé gallery, eight lights cast individual shadows. The remaining lamps share 128 shadow views. Prism optimizes the detailed shadows in Champ Studio. The fixed test uses Detail at 24 seconds with one frame in flight and mask 20.</p></div>
+          <div><h3>Raw path tracing</h3><p>The new DXR run traces one sample per pixel at native 4K with one diffuse bounce. It uses a frozen scene and raw frames without accumulation or denoising. Materials, visibility and light transport differ from Champ. Timing alone cannot establish equivalent image quality.</p></div>
+        </div>
+        <div class="between"><h3>Seven light counts</h3><span class="eyebrow">Study 03 · Median GPU time</span></div>
+        <div class="scroll" tabindex="0" role="region" aria-label="RTX 4090 fixed sweep at all lamp counts"><table><thead><tr><th scope="col">Lights</th><th scope="col">Prism ms</th><th scope="col">Studio ms</th><th scope="col">Raw DXR ms</th><th scope="col">Prism eq. FPS</th><th scope="col">Studio eq. FPS</th><th scope="col">DXR eq. FPS</th></tr></thead><tbody><tr><th scope="row">1</th><td>0.6287</td><td>1.1336</td><td>1.1725</td><td>1,590.49</td><td>882.17</td><td>852.89</td></tr><tr><th scope="row">128</th><td>0.9032</td><td>1.3773</td><td>1.1837</td><td>1,107.21</td><td>726.07</td><td>844.78</td></tr><tr><th scope="row">256</th><td>0.9518</td><td>1.3906</td><td>1.1919</td><td>1,050.65</td><td>719.13</td><td>838.97</td></tr><tr><th scope="row">512</th><td>0.9748</td><td>1.4120</td><td>1.2052</td><td>1,025.80</td><td>708.21</td><td>829.70</td></tr><tr><th scope="row">1,024</th><td>1.0199</td><td>1.4546</td><td>1.2288</td><td>980.48</td><td>687.49</td><td>813.80</td></tr><tr><th scope="row">2,048</th><td>1.1028</td><td>1.5421</td><td>1.2544</td><td>906.74</td><td>648.45</td><td>797.19</td></tr><tr class="selected"><th scope="row">4,096</th><td>1.1233</td><td>1.5636</td><td>1.2749</td><td>890.21</td><td>639.53</td><td>784.39</td></tr></tbody></table></div>
+        <p class="fine">The second round reverses the order of the first. Each run has 64 warm-up frames and 140 recorded frames. Each result pools 280 measurements. Clock speeds, thermal limits and background work can affect the two rounds.</p>
+        <div class="sources" aria-label="Fixed timings">
+          <a href="data/prism4090/summary.csv">Current timings ↗</a>
+          <a href="data/desktop/Engine/engine-conditions.csv">Earlier engine results ↗</a>
+        </div>
+      </section>
+      <section id="prism-time">
+        <div class="eyebrow"><span>RTX 4090 / Alternating trials</span><span>20 pairs · 14 frames per block</span></div>
+        <div class="two"><h2>Taking turns<br><em>on the GPU.</em></h2><p>Prism had the lower median GPU time in 140 of 140 pairs against raw DXR across the seven lamp counts. The alternating runs used the same camera and one frame in flight. They share the desktop session with the longer sweep. Pauses and block length differ, so the two timing sets remain separate. Sensors reported no thermal slowdown at the paired run boundaries.</p></div>
+
+    <div class="plot">
+      <div class="between"><h3>Paired GPU frame times</h3><span class="eyebrow">4K · Depth 1 · RTX 4090</span></div>
+      <div id="p-picker" class="pick" hidden><span>Active lights</span>
+        <div role="group" aria-label="Prism test light count"><button type="button" aria-controls="p-counts" aria-pressed="false" data-count="1">1</button><button type="button" aria-controls="p-counts" aria-pressed="false" data-count="128">128</button><button type="button" aria-controls="p-counts" aria-pressed="false" data-count="256">256</button><button type="button" aria-controls="p-counts" aria-pressed="false" data-count="512">512</button><button type="button" aria-controls="p-counts" aria-pressed="false" data-count="1024">1,024</button><button type="button" aria-controls="p-counts" aria-pressed="false" data-count="2048">2,048</button><button type="button" aria-controls="p-counts" aria-pressed="true" data-count="4096">4,096</button></div>
+      </div>
+      <div class="legend"><span><i class="median-icon"></i>Median</span><span><i class="p95-icon"></i>95th percentile</span></div>
+      <div id="p-counts" aria-live="polite" aria-atomic="true"><div data-lamps="1" hidden><div class="bar axis"><span>1 lamp</span><span class="ticks"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span></span><span>Med. ms</span><span>P95 ms</span><span>Eq. FPS</span></div><div class="bar p-prism"><span>Prism</span><div class="track" aria-hidden="true"><i style="width:33.227%"></i><i class="marker" style="left:33.587%"></i></div><b>0.665</b><b>0.672</b><b>1504.79</b></div><div class="bar p-pt"><span>DXR · 1 spp</span><div class="track" aria-hidden="true"><i style="width:61.952%"></i><i class="marker" style="left:90.982%"></i></div><b>1.239</b><b>1.820</b><b>807.08</b></div><p class="finding">Prism recorded the lower median GPU time in 20 of 20 pairs. The median PT / Prism ratio was 1.863×.</p></div><div data-lamps="128" hidden><div class="bar axis"><span>128 lamps</span><span class="ticks"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span></span><span>Med. ms</span><span>P95 ms</span><span>Eq. FPS</span></div><div class="bar p-prism"><span>Prism</span><div class="track" aria-hidden="true"><i style="width:47.616%"></i><i class="marker" style="left:47.974%"></i></div><b>0.952</b><b>0.959</b><b>1050.07</b></div><div class="bar p-pt"><span>DXR · 1 spp</span><div class="track" aria-hidden="true"><i style="width:62.438%"></i><i class="marker" style="left:81.664%"></i></div><b>1.249</b><b>1.633</b><b>800.79</b></div><p class="finding">Prism recorded the lower median GPU time in 20 of 20 pairs. The median PT / Prism ratio was 1.309×.</p></div><div data-lamps="256" hidden><div class="bar axis"><span>256 lamps</span><span class="ticks"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span></span><span>Med. ms</span><span>P95 ms</span><span>Eq. FPS</span></div><div class="bar p-prism"><span>Prism</span><div class="track" aria-hidden="true"><i style="width:50.278%"></i><i class="marker" style="left:50.637%"></i></div><b>1.006</b><b>1.013</b><b>994.48</b></div><div class="bar p-pt"><span>DXR · 1 spp</span><div class="track" aria-hidden="true"><i style="width:62.771%"></i><i class="marker" style="left:85.197%"></i></div><b>1.255</b><b>1.704</b><b>796.54</b></div><p class="finding">Prism recorded the lower median GPU time in 20 of 20 pairs. The median PT / Prism ratio was 1.248×.</p></div><div data-lamps="512" hidden><div class="bar axis"><span>512 lamps</span><span class="ticks"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span></span><span>Med. ms</span><span>P95 ms</span><span>Eq. FPS</span></div><div class="bar p-prism"><span>Prism</span><div class="track" aria-hidden="true"><i style="width:51.661%"></i><i class="marker" style="left:69.683%"></i></div><b>1.033</b><b>1.394</b><b>967.85</b></div><div class="bar p-pt"><span>DXR · 1 spp</span><div class="track" aria-hidden="true"><i style="width:63.642%"></i><i class="marker" style="left:83.661%"></i></div><b>1.273</b><b>1.673</b><b>785.65</b></div><p class="finding">Prism recorded the lower median GPU time in 20 of 20 pairs. The median PT / Prism ratio was 1.231×.</p></div><div data-lamps="1024" hidden><div class="bar axis"><span>1,024 lamps</span><span class="ticks"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span></span><span>Med. ms</span><span>P95 ms</span><span>Eq. FPS</span></div><div class="bar p-prism"><span>Prism</span><div class="track" aria-hidden="true"><i style="width:53.965%"></i><i class="marker" style="left:72.653%"></i></div><b>1.079</b><b>1.453</b><b>926.53</b></div><div class="bar p-pt"><span>DXR · 1 spp</span><div class="track" aria-hidden="true"><i style="width:64.461%"></i><i class="marker" style="left:85.146%"></i></div><b>1.289</b><b>1.703</b><b>775.67</b></div><p class="finding">Prism recorded the lower median GPU time in 20 of 20 pairs. The median PT / Prism ratio was 1.194×.</p></div><div data-lamps="2048" hidden><div class="bar axis"><span>2,048 lamps</span><span class="ticks"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span></span><span>Med. ms</span><span>P95 ms</span><span>Eq. FPS</span></div><div class="bar p-prism"><span>Prism</span><div class="track" aria-hidden="true"><i style="width:58.573%"></i><i class="marker" style="left:76.954%"></i></div><b>1.171</b><b>1.539</b><b>853.64</b></div><div class="bar p-pt"><span>DXR · 1 spp</span><div class="track" aria-hidden="true"><i style="width:65.741%"></i><i class="marker" style="left:90.112%"></i></div><b>1.315</b><b>1.802</b><b>760.56</b></div><p class="finding">Prism recorded the lower median GPU time in 20 of 20 pairs. The median PT / Prism ratio was 1.123×.</p></div><div data-lamps="4096"><div class="bar axis"><span>4,096 lamps</span><span class="ticks"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span></span><span>Med. ms</span><span>P95 ms</span><span>Eq. FPS</span></div><div class="bar p-prism"><span>Prism</span><div class="track" aria-hidden="true"><i style="width:59.750%"></i><i class="marker" style="left:78.438%"></i></div><b>1.195</b><b>1.569</b><b>836.81</b></div><div class="bar p-pt"><span>DXR · 1 spp</span><div class="track" aria-hidden="true"><i style="width:66.765%"></i><i class="marker" style="left:92.160%"></i></div><b>1.335</b><b>1.843</b><b>748.90</b></div><p class="finding">Prism recorded the lower median GPU time in 20 of 20 pairs. The median PT / Prism ratio was 1.119×.</p></div></div>
+      <p class="fine">GPU-equivalent FPS is 1,000 divided by the unrounded median GPU time in milliseconds. P95 gives the GPU time at the 95th percentile, using nearest rank.</p>
+    </div>
+    <script>
+    (() => {
+      const picker = document.getElementById('p-picker');
+      const panels = document.querySelectorAll('#p-counts [data-lamps]');
+      picker.addEventListener('click', event => {
+        const selected = event.target.closest('button');
+        if (!selected) return;
+        for (const button of picker.querySelectorAll('button'))
+          button.setAttribute('aria-pressed', String(button === selected));
+        for (const panel of panels) panel.hidden = panel.dataset.lamps !== selected.dataset.count;
+      });
+      picker.hidden = false;
+    })();
+    </script>
+        <div class="scroll" tabindex="0" role="region" aria-label="RTX 4090 Prism and raw DXR pairs at seven counts"><table><thead><tr><th scope="col">Lights</th><th scope="col">Prism ms</th><th scope="col">PT ms</th><th scope="col">Prism eq. FPS</th><th scope="col">PT eq. FPS</th><th scope="col">Prism GPU wins</th><th scope="col">Paired PT / Prism</th></tr></thead><tbody><tr><th scope="row">1</th><td>0.6645</td><td>1.2390</td><td>1,504.79</td><td>807.08</td><td>20 / 20</td><td>1.863×</td></tr><tr><th scope="row">128</th><td>0.9523</td><td>1.2488</td><td>1,050.07</td><td>800.79</td><td>20 / 20</td><td>1.309×</td></tr><tr><th scope="row">256</th><td>1.0056</td><td>1.2554</td><td>994.48</td><td>796.54</td><td>20 / 20</td><td>1.248×</td></tr><tr><th scope="row">512</th><td>1.0332</td><td>1.2728</td><td>967.85</td><td>785.65</td><td>20 / 20</td><td>1.231×</td></tr><tr><th scope="row">1,024</th><td>1.0793</td><td>1.2892</td><td>926.53</td><td>775.67</td><td>20 / 20</td><td>1.194×</td></tr><tr><th scope="row">2,048</th><td>1.1715</td><td>1.3148</td><td>853.64</td><td>760.56</td><td>20 / 20</td><td>1.123×</td></tr><tr class="selected"><th scope="row">4,096</th><td>1.1950</td><td>1.3353</td><td>836.81</td><td>748.90</td><td>20 / 20</td><td>1.119×</td></tr></tbody></table></div>
+        <p class="fine">The time columns give medians over 280 frames per method. Prism wins a pair when its 14-frame median is lower. The last column takes the median of 20 ratios, each computed as PT time divided by Prism time within one pair. Values above 1 favour Prism.</p>
+        <div class="two compact"><h3>GPU time and host throughput</h3>
+          <div><p>At 4,096 lights Prism led raw PT in 20/20 pairs on median GPU time and 12/20 on elapsed host time. Across the timed blocks Prism completed 674.93 FPS and raw PT completed 619.99 FPS. These batch rates include CPU submission and waits. They exclude gaps between blocks. The fixed sweep and full replay use separate timing windows.</p><a class="jump" href="data/pairs4090.csv">Paired host rates <span>↗</span></a></div>
+        </div>
+        <div class="two compact"><h3>How much did Prism change Studio?</h3><p>In a separate set of pairs at 4,096 lights, Prism took 1.1971 ms and Studio took 1.6640 ms at the median. Prism led in 20 of 20 pairs. The median Studio / Prism ratio was 1.389×. This test compares two implementations of the same lighting model.</p></div>
+        <details><summary>Paired test protocol and GPU times at 4,096 lights</summary>
+          <p>Each method ran 64 warm-ups. Then each pair timed 14 frames per method. With Prism as A and the comparison renderer as B, the order repeated AB, BA, BA, AB with a 250 ms rest between pairs. Each method went first ten times. The GPU finished each frame before the next submission.</p>
+          <div class="scroll" tabindex="0" role="region" aria-label="RTX 4090 paired medians and 95th percentiles at 4,096 lights"><table><thead><tr><th scope="col">Pair at 4,096</th><th scope="col">Renderer</th><th scope="col">Median ms</th><th scope="col">P95 ms</th><th scope="col">GPU-equiv. FPS</th></tr></thead><tbody><tr class="selected"><th scope="row">Prism / PT</th><td>Prism</td><td>1.195</td><td>1.569</td><td>836.81</td></tr><tr class="selected"><th scope="row">Prism / PT</th><td>DXR · 1 spp</td><td>1.335</td><td>1.843</td><td>748.90</td></tr><tr class="selected"><th scope="row">Prism / Studio</th><td>Prism</td><td>1.197</td><td>1.689</td><td>835.38</td></tr><tr class="selected"><th scope="row">Prism / Studio</th><td>Studio</td><td>1.664</td><td>2.041</td><td>600.96</td></tr></tbody></table></div>
+          <p>Each Prism row belongs to its own comparison.</p>
+        </details>
+      </section>
+      <section id="replay">
+        <div class="eyebrow"><span>RTX 4090 / Measured throughput</span><span>4,096 lights · Offscreen</span></div>
+        <div class="two"><h2>All 3,600<br><em>frames.</em></h2><p>Prism completed 796.49 frames per second offscreen in the full 3,600-frame replay. The shorter Cinema test reached 800.24 FPS. The fixed test reached 723.11 FPS with one frame in flight.</p></div>
+        <div class="dark p-night">
+          <div class="between"><h3>Frames completed</h3><span class="eyebrow">4K · Studio and Prism</span></div>
+          <div class="scroll" tabindex="0" role="region" aria-label="RTX 4090 fixed and moving rates including full replay"><table><thead><tr><th scope="col">Test · 4,096 lights</th><th scope="col">Depth</th><th scope="col">Median ms</th><th scope="col">P95 ms</th><th scope="col">GPU-equiv. FPS</th><th scope="col">Queue FPS</th><th scope="col">Host FPS</th></tr></thead><tbody><tr><th scope="row">Studio · fixed</th><td>1</td><td>1.5636</td><td>1.9220</td><td>639.53</td><td>537.74</td><td>537.34</td></tr><tr class="selected"><th scope="row">Prism · fixed</th><td>1</td><td>1.1233</td><td>1.4653</td><td>890.21</td><td>723.83</td><td>723.11</td></tr><tr><th scope="row">Raw DXR · fixed</th><td>1</td><td>1.2749</td><td>1.6691</td><td>784.39</td><td>662.97</td><td>—</td></tr><tr><th scope="row">Studio · Cinema</th><td>3</td><td>1.5708</td><td>2.2528</td><td>636.61</td><td>580.61</td><td>579.74</td></tr><tr class="selected"><th scope="row">Prism · Cinema</th><td>3</td><td>1.1284</td><td>1.6476</td><td>886.17</td><td>802.31</td><td>800.24</td></tr><tr class="selected"><th scope="row">Prism · full replay</th><td>3</td><td>1.1366</td><td>1.6876</td><td>879.79</td><td>796.54</td><td>796.49</td></tr></tbody></table></div>
+          <p class="fine">Queue FPS divides the frame count by the total GPU timestamp span across batches, including gaps within each batch. Host FPS counts completed offscreen frames over elapsed wall time through the final GPU wait. The fixed DXR sweep records no wall clock for the batch. The tests exclude display, game simulation and video encoding.</p>
+        </div>
+        <p class="fine">Cinema uses mask 52 with 4,096 lamps and up to three frames in flight. Each of two rounds samples the 60-second lighting cycle in 140 evenly spaced steps. The separate replay renders every pose before encoding. Changing the queue depth and lighting together prevents isolating the cost of motion. The film plays at 60 fps. <a href="data/prism4090/replay.csv">Full replay counters ↗</a></p>
+        <details><summary>Where the frame time goes at 4,096 lights</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="RTX 4090 lighting, models, resolve and CPU costs"><table><thead><tr><th scope="col">Run</th><th scope="col">Lighting ms</th><th scope="col">Models ms</th><th scope="col">Resolve ms</th><th scope="col">CPU submit ms</th><th scope="col">Round gap ms</th></tr></thead><tbody><tr><th scope="row">Studio · Detail</th><td>0.996</td><td>0.154</td><td>0.414</td><td>0.073</td><td>0.000</td></tr><tr class="selected"><th scope="row">Prism · Detail</th><td>0.664</td><td>0.080</td><td>0.380</td><td>0.073</td><td>0.002</td></tr><tr><th scope="row">Studio · Cinema</th><td>1.002</td><td>0.154</td><td>0.416</td><td>0.079</td><td>0.003</td></tr><tr class="selected"><th scope="row">Prism · Cinema</th><td>0.667</td><td>0.080</td><td>0.381</td><td>0.075</td><td>0.004</td></tr></tbody></table></div>
+          <p>Lighting includes field preparation and shadows. Models include the reflection. Resolve combines the room, fixtures and reflections. Each pass has its own median, so the values need not sum to the frame median. CPU submission can overlap GPU work. The round gap is the absolute difference between the two GPU medians.</p>
+        </details>
+        <div class="sources" aria-label="Current desktop source files"><span>RTX 4090 · Study 03</span><a href="data/prism4090/cross.csv" download>Paired results ↗</a><a href="data/prism4090/cross-frames.csv" download>Paired frames ↗</a><a href="data/prism4090/summary.csv" download>Sustained test ↗</a><a href="data/prism4090/exact.csv" download>Cinema RGB ↗</a><a href="data/prism4090/replay.csv" download>Full replay ↗</a><a href="data/prism4090/classic.csv" download>Classic RGB ↗</a><a href="data/prism4090/matrix.csv" download>Still matrix ↗</a><a href="data/prism4090/proof.json" download>Check totals ↗</a><a href="data/prism4090/cross-sensors.csv" download>Paired sensors ↗</a><a href="data/prism4090/samples.csv" download>Sustained frames ↗</a><a href="data/prism4090/runs.csv" download>Individual runs ↗</a><a href="data/prism4090/telemetry.csv" download>Telemetry ↗</a></div>
+      </section>
+      <section id="prism-check">
+        <div class="eyebrow"><span>Studio and Prism / Image checks</span><span>Native 4K &nbsp; / &nbsp; RGB8</span></div>
+        <div class="two"><h2>Frame<br><em>by frame.</em></h2><p>All 5,665 Studio and Prism pairs matched in RGB on each GPU. Each check compares the two builds on the same device. The test excludes path tracing and cross-device comparisons.</p></div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Independent Studio and Prism pixel tests per device"><table><thead><tr><th scope="col">GPU · 4K</th><th scope="col">Cinema</th><th scope="col">Classic</th><th scope="col">Matrix</th><th scope="col">Pairs tested</th><th scope="col">RGB matches</th><th scope="col">Changed pixels</th><th scope="col">Max Δ / 255</th></tr></thead><tbody><tr><th scope="row">RTX 4090</th><td>3,600</td><td>1,920</td><td>145</td><td>5,665</td><td>5,665</td><td>0</td><td>0</td></tr><tr><th scope="row">RTX 3080 Laptop</th><td>3,600</td><td>1,920</td><td>145</td><td>5,665</td><td>5,665</td><td>0</td><td>0</td></tr></tbody></table></div>
+        <p class="fine">The separate image check compares each 8-bit red, green and blue value before encoding. A pixel counts once per pair if any channel changes. Alpha is excluded. These results measure agreement with Studio for the tested frames. Both builds retain grouped shadows, simplified wall casters and approximate indirect light.</p>
+        <details><summary>Check the individual sequences</summary>
+          <p>At 60 frames per second we checked the full 60-second Cinema and 32-second Classic cycles.
+          The matrix adds 93 sampled poses and 52 settings changes.</p>
+          <h3>RTX 4090</h3><div class="scroll" tabindex="0" role="region" aria-label="Desktop sequence comparisons"><table><thead><tr><th scope="col">4K test</th><th scope="col">Pairs</th><th scope="col">RGB matches</th><th scope="col">Pairs changed</th><th scope="col">Pixels changed</th><th scope="col">Max Δ / 255</th></tr></thead><tbody><tr><th scope="row">Cinema</th><td>3,600</td><td>3,600</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">Classic</th><td>1,920</td><td>1,920</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">Still matrix</th><td>145</td><td>145</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+          <h3>RTX 3080 Laptop</h3><div class="scroll" tabindex="0" role="region" aria-label="Laptop sequence comparisons"><table><thead><tr><th scope="col">4K test</th><th scope="col">Pairs</th><th scope="col">RGB matches</th><th scope="col">Pairs changed</th><th scope="col">Pixels changed</th><th scope="col">Max Δ / 255</th></tr></thead><tbody><tr><th scope="row">Cinema</th><td>3,600</td><td>3,600</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">Classic</th><td>1,920</td><td>1,920</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">Still matrix</th><td>145</td><td>145</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+        </details>
+        <div class="two compact"><h3>What does Prism change?</h3><p>Startup builds the lists and reads the camera visibility map back once. Timed frames exclude this work. Changing the camera, geometry, resolution or light paths can require new lists. The Prism tests cover one gallery on two GPUs.</p></div>
+        <div class="scheme"><div><svg aria-hidden="true" viewBox="0 0 236 100"><path d="M56 10v63" stroke="#1c737e" stroke-width="2" stroke-dasharray="3 4"/>
+           <path d="m56 21 148 72H28z" fill="#227f8b" opacity=".12"/>
+           <path d="M56 21 28 93h176zM56 52l148 41M56 52 28 93" fill="none" stroke="#7f9693"/>
+           <path d="m102 64 18 2-8 22z" fill="#1c737e"/>
+           <path d="m152 17 20 7-14 17z" stroke="#87948d" fill="none" stroke-dasharray="3 3"/>
+           <use href="#sun" x="41" y="6" width="30" height="30"/></svg><h3>Cull shadow casters</h3><p>Each of the eight accent lights moves up and down along a known path. Prism bounds the whole path and drops triangles that cannot affect a projection. The remaining lists use 16-bit indices within each draw. A figure outside the camera can still cast a shadow.</p></div><div><svg aria-hidden="true" viewBox="0 0 236 100"><path d="M12 50 86 8l28 66L12 50l74 42 28-18L49 29l37 63" fill="none" stroke="#99a39b"/>
+           <path d="m49 29 37-21 28 66z" stroke="#1c737e" fill="#227f8b" fill-opacity=".2"/>
+           <path d="M133 50h32m-7-7 7 7-7 7" fill="none" stroke="#1d211f"/>
+           <g fill="#e74720"><circle cx="49" cy="29" r="5"/><circle cx="86" cy="8" r="5"/>
+           <circle cx="114" cy="74" r="5"/><rect x="181" y="24" width="38" height="14"/>
+           <rect x="181" y="43" width="38" height="14"/><rect x="181" y="62" width="38" height="14"/></g></svg><h3>Light visible vertices</h3><p>A depth test at startup finds the triangles visible to the fixed camera and its reflection. Prism keeps two draw lists in the original order and combines their vertices into one lighting list. It also skips floor regions beyond the view while retaining samples for indirect light.</p></div><div><svg aria-hidden="true" viewBox="0 0 236 100"><circle cx="70" cy="12" r="4" fill="#a5b6b1" /><circle cx="70" cy="30" r="4" fill="#a5b6b1" /><circle cx="70" cy="48" r="5" fill="#1c737e" /><circle cx="70" cy="66" r="4" fill="#a5b6b1" /><circle cx="70" cy="84" r="4" fill="#a5b6b1" /><circle cx="88" cy="12" r="4" fill="#a5b6b1" /><circle cx="88" cy="30" r="4" fill="#a5b6b1" /><circle cx="88" cy="48" r="5" fill="#1c737e" /><circle cx="88" cy="66" r="4" fill="#a5b6b1" /><circle cx="88" cy="84" r="4" fill="#a5b6b1" /><circle cx="106" cy="12" r="5" fill="#a5b6b1" /><circle cx="106" cy="30" r="5" fill="#a5b6b1" /><circle cx="106" cy="48" r="6" fill="#1c737e" /><circle cx="106" cy="66" r="5" fill="#a5b6b1" /><circle cx="106" cy="84" r="5" fill="#a5b6b1" /><circle cx="124" cy="12" r="4" fill="#a5b6b1" /><circle cx="124" cy="30" r="4" fill="#a5b6b1" /><circle cx="124" cy="48" r="5" fill="#1c737e" /><circle cx="124" cy="66" r="4" fill="#a5b6b1" /><circle cx="124" cy="84" r="4" fill="#a5b6b1" /><circle cx="142" cy="12" r="4" fill="#a5b6b1" /><circle cx="142" cy="30" r="4" fill="#a5b6b1" /><circle cx="142" cy="48" r="5" fill="#1c737e" /><circle cx="142" cy="66" r="4" fill="#a5b6b1" /><circle cx="142" cy="84" r="4" fill="#a5b6b1" /><path d="M156 48h29m-7-7 7 7-7 7" stroke="#1d211f" fill="none"/>
+           <path d="M201 12v72" stroke="#1c737e" stroke-width="2"/>
+           <circle cx="201" cy="48" r="8" fill="#e74720"/>
+           <path d="M60 38h92v20H60z" fill="none" stroke="#1c737e"/></svg><h3>Share filter work</h3><p>Each 8 × 8 tile shares 96 horizontal sums for the 5 × 5 shadow filter. Combining those rows vertically keeps the integer weights for all eight lights. A fully filtered tile uses 480 mask reads in place of 1,600. Actual savings depend on how much of the tile needs shadows.</p></div></div>
+        <div class="p-cost"><strong>+28.51<small> MiB</small></strong>
+          <div><h3>The cost of keeping the lists</h3><p>At 4K the renderer reports 172.68 MiB of resource payload for Studio and 201.19 MiB for Prism (+28.51 MiB). This counts the data in the buffers and images. Heap alignment, temporary setup resources and driver allocations fall outside this figure. The corresponding increase in default GPU heap allocation was 28.56 MiB. These two measures overlap.</p><p>Preparing camera visibility took a median 25.996 ms over 16 RTX 4090 starts. The frame timings exclude that work.</p>
+            <a class="jump" href="data/setup4090.csv">Camera setup measurements <span>↗</span></a></div></div>
+        <a class="report" href="field-notes.pdf">Read the field notes <span>PDF ↗</span></a>
+      </section>
+      <section id="laptop">
+        <div class="eyebrow"><span>Study 03 / Laptop trials</span><span>NVIDIA GeForce RTX 3080 Laptop GPU · 3,840 × 2,160</span></div>
+        <div class="two"><h2>Prism on<br><em>the laptop.</em></h2><p>At 4,096 lights on the RTX 3080 Laptop, Prism recorded a median GPU time of 8.65 ms and raw path tracing took 10.95 ms. Prism had the lower median in 20 of 20 paired trials.</p></div>
+        <aside class="p-warn"><h3>Thermal conditions</h3><p>The laptop used the OEM Silent profile. Sensors showed thermal slowdown before and after the paired runs. Other 3D activity was visible between tests. Alternating the methods limits drift within pairs, but conditions still varied between lamp counts. Read each row independently.</p></aside>
+        <div class="scroll" tabindex="0" role="region" aria-label="RTX 3080 Laptop paired GPU timings at seven light counts"><table><thead><tr><th scope="col">Lights</th><th scope="col">Prism ms</th><th scope="col">PT ms</th><th scope="col">Prism eq. FPS</th><th scope="col">PT eq. FPS</th><th scope="col">Prism GPU wins</th><th scope="col">Paired PT / Prism</th></tr></thead><tbody><tr><th scope="row">1</th><td>3.5860</td><td>8.8105</td><td>278.86</td><td>113.50</td><td>20 / 20</td><td>2.457×</td></tr><tr><th scope="row">128</th><td>9.1935</td><td>17.3998</td><td>108.77</td><td>57.47</td><td>20 / 20</td><td>1.926×</td></tr><tr><th scope="row">256</th><td>5.7805</td><td>9.2923</td><td>173.00</td><td>107.62</td><td>20 / 20</td><td>1.533×</td></tr><tr><th scope="row">512</th><td>5.9699</td><td>9.3358</td><td>167.51</td><td>107.11</td><td>20 / 20</td><td>1.509×</td></tr><tr><th scope="row">1,024</th><td>9.4029</td><td>18.0424</td><td>106.35</td><td>55.43</td><td>20 / 20</td><td>1.861×</td></tr><tr><th scope="row">2,048</th><td>10.0649</td><td>18.3424</td><td>99.36</td><td>54.52</td><td>20 / 20</td><td>1.796×</td></tr><tr class="selected"><th scope="row">4,096</th><td>8.6538</td><td>10.9542</td><td>115.56</td><td>91.29</td><td>20 / 20</td><td>1.317×</td></tr></tbody></table></div>
+        <p class="fine">The time columns give medians over 280 frames per method. Prism wins a pair when its 14-frame median is lower. The last column takes the median of 20 ratios, each computed as PT time divided by Prism time within one pair. Values above 1 favour Prism. GPU-equivalent FPS is 1,000 divided by the unrounded median GPU time in milliseconds. P95 gives the GPU time at the 95th percentile, using nearest rank.</p>
+        <div class="two compact"><h3>How much did Prism change Studio?</h3><p>In a separate set of pairs at 4,096 lights, Prism took 11.95 ms and Studio took 17.47 ms at the median. Prism led in 17 of 20 pairs. The median Studio / Prism ratio was 1.480×. This test compares two implementations of the same lighting model.</p></div>
+        <details><summary>Studio comparison and paired test protocol</summary>
+          <p>Etienne's is a real-time lighting method. Studio and Prism are the two versions compared here. In the Défilé gallery, eight lights cast individual shadows. The remaining lamps share 128 shadow views. Prism optimizes the detailed shadows in Champ Studio. The fixed test uses Detail at 24 seconds with one frame in flight and mask 20. Each method ran 64 warm-ups. Then each pair timed 14 frames per method. With Prism as A and the comparison renderer as B, the order repeated AB, BA, BA, AB with a 250 ms rest between pairs. Each method went first ten times. The GPU finished each frame before the next submission.</p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Laptop paired medians and 95th percentiles at 4,096 lights"><table><thead><tr><th scope="col">Pair at 4,096</th><th scope="col">Renderer</th><th scope="col">Median ms</th><th scope="col">P95 ms</th><th scope="col">GPU-equiv. FPS</th></tr></thead><tbody><tr class="selected"><th scope="row">Prism / PT</th><td>Prism</td><td>8.654</td><td>15.123</td><td>115.56</td></tr><tr class="selected"><th scope="row">Prism / PT</th><td>DXR · 1 spp</td><td>10.954</td><td>28.972</td><td>91.29</td></tr><tr class="selected"><th scope="row">Prism / Studio</th><td>Prism</td><td>11.948</td><td>29.272</td><td>83.70</td></tr><tr class="selected"><th scope="row">Prism / Studio</th><td>Studio</td><td>17.469</td><td>45.899</td><td>57.24</td></tr></tbody></table></div>
+          <p>Each Prism row belongs to its own paired run. Thermal state and scheduling varied between runs.</p>
+        </details>
+        <div class="sources" aria-label="Paired measurements">
+          <span>Laptop</span><a href="data/prism/cross.csv">Paired results ↗</a>
+          <a href="data/prism/cross-frames.csv">Paired frames ↗</a>
+        </div>
+      </section>
+      <section id="prism-cinema">
+        <div class="eyebrow"><span>RTX 3080 Laptop / Sustained test</span><span>4,096 lights · 46 batches</span></div>
+        <div class="two"><h2>Under<br><em>sustained load.</em></h2><p>Prism completed 115.16 frames per second offscreen in the full 3,600-frame replay. The shorter Cinema test reached 98.90 FPS. The fixed test reached 78.85 FPS with one frame in flight.</p></div>
+        <aside class="p-warn"><h3>Thermal warning</h3><p>The 46-batch laptop run was heavily confounded by thermal slowdown and changing load. At 4,096 lights raw PT took 40.45 ms in that run, 10.95 ms in the paired test and 9.14 ms in Study 02. The 40.45 ms result cannot be transferred to another session or used to estimate a general speed advantage.</p></aside>
+        <h3>Cinema on the laptop</h3>
+        <div class="scroll" tabindex="0" role="region" aria-label="Study 03 sampled Cinema throughput"><table><thead><tr><th scope="col">Renderer</th><th scope="col">Median ms</th><th scope="col">P95 ms</th><th scope="col">GPU-equiv. FPS</th><th scope="col">Queue FPS</th><th scope="col">Offscreen FPS</th></tr></thead><tbody><tr><th scope="row">Studio</th><td>14.636</td><td>49.185</td><td>68.32</td><td>45.14</td><td>45.13</td></tr><tr class="selected"><th scope="row">Prism</th><td>10.905</td><td>11.351</td><td>91.70</td><td>98.97</td><td>98.90</td></tr></tbody></table></div>
+        <p class="fine">Queue FPS divides the frame count by the total GPU timestamp span across batches, including gaps within each batch. Host FPS counts completed offscreen frames over elapsed wall time through the final GPU wait. The fixed DXR sweep records no wall clock for the batch. The tests exclude display, game simulation and video encoding.</p>
+        <details><summary>Sustained test timings at 4,096 lights</summary>
+          <p>The second round reverses the order of the first. Each run has 64 warm-up frames and 140 recorded frames. Each result pools 280 measurements. Clock speeds, thermal limits and background work can affect the two rounds. The fixed scene used one frame in flight. These figures belong to the thermally affected test.</p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Sustained laptop test under thermal slowdown"><table><thead><tr><th scope="col">Renderer</th><th scope="col">Median ms</th><th scope="col">P95 ms</th><th scope="col">GPU-equiv. FPS</th><th scope="col">Queue FPS</th><th scope="col">Offscreen FPS</th></tr></thead><tbody><tr><th scope="row">Studio</th><td>14.963</td><td>47.007</td><td>66.83</td><td>43.24</td><td>43.23</td></tr><tr class="selected"><th scope="row">Prism</th><td>11.098</td><td>15.632</td><td>90.11</td><td>78.96</td><td>78.85</td></tr><tr><th scope="row">DXR · 1 spp</th><td>40.455</td><td>97.591</td><td>24.72</td><td>20.89</td><td>—</td></tr></tbody></table></div>
+          <p>The following breakdown includes Cinema at depth three.</p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Study 03 frame breakdown at 4,096 lights"><table><thead><tr><th scope="col">Run</th><th scope="col">Lighting ms</th><th scope="col">Models ms</th><th scope="col">Resolve ms</th><th scope="col">CPU submit ms</th><th scope="col">Round gap ms</th></tr></thead><tbody><tr><th scope="row">Studio · Detail</th><td>10.758</td><td>0.623</td><td>3.890</td><td>0.525</td><td>0.282</td></tr><tr class="selected"><th scope="row">Prism · Detail</th><td>6.385</td><td>0.268</td><td>3.573</td><td>0.484</td><td>0.497</td></tr><tr><th scope="row">Studio · Cinema</th><td>10.484</td><td>0.624</td><td>3.483</td><td>0.549</td><td>0.569</td></tr><tr class="selected"><th scope="row">Prism · Cinema</th><td>4.363</td><td>0.268</td><td>2.740</td><td>0.582</td><td>0.961</td></tr></tbody></table></div>
+          <p>Lighting includes field preparation and shadows. Models include the reflection. Resolve combines the room, fixtures and reflections. Each pass has its own median, so the values need not sum to the frame median. CPU submission can overlap GPU work. The round gap is the absolute difference between the two GPU medians.</p>
+        </details>
+        <div class="sources" aria-label="Laptop source files"><span>Laptop · Study 03</span><a href="data/prism/cross.csv" download>Paired results ↗</a><a href="data/prism/cross-frames.csv" download>Paired frames ↗</a><a href="data/prism/summary.csv" download>Sustained test ↗</a><a href="data/prism/exact.csv" download>Cinema RGB ↗</a><a href="data/prism/replay.csv" download>Full replay ↗</a><a href="data/prism/classic.csv" download>Classic RGB ↗</a><a href="data/prism/matrix.csv" download>Still matrix ↗</a><a href="data/prism/proof.json" download>Check totals ↗</a><a href="data/prism/cross-sensors.csv" download>Paired sensors ↗</a><a href="data/prism/samples.csv" download>Sustained frames ↗</a><a href="data/prism/runs.csv" download>Individual runs ↗</a><a href="data/prism/telemetry.csv" download>Telemetry ↗</a></div>
+      </section>
+
+      <section id="desktop02" aria-labelledby="desktop02-title">
+        <div class="eyebrow"><span>Desktop / Earlier measurements</span><span>Study 02 build · Native 4K</span></div>
+        <div class="two"><h2 id="desktop02-title">Studio 02 on<br><em>RTX 4090.</em></h2>
+          <p>With 4,096 lights at native 4K, Studio completed 583.43 frames per second offscreen with detailed shadows and 582.21 across the sampled Cinema wave. These results belong to the earlier Study 02 session.</p></div>
+        <div class="dark p-night">
+          <div class="between"><h3>Studio at 4,096 lights</h3><span class="eyebrow">4K · Depth 3</span></div>
+          <div class="scroll" tabindex="0" role="region" aria-label="Desktop RTX 4090 Studio throughput at 4K"><table><thead><tr><th scope="col">Studio at 4,096</th><th scope="col">Median ms</th><th scope="col">P95 ms</th><th scope="col">GPU-equiv. FPS</th><th scope="col">Offscreen FPS</th></tr></thead><tbody><tr><th scope="row">Standard · 4</th><td>0.9708</td><td>1.2974</td><td>1,030.13</td><td>967.13</td></tr><tr><th scope="row">Detail · 20</th><td>1.5729</td><td>2.0767</td><td>635.78</td><td>583.43</td></tr><tr><th scope="row">Cinema · 52</th><td>1.5729</td><td>2.1873</td><td>635.78</td><td>582.21</td></tr></tbody></table></div>
+          <p class="fine">This earlier desktop run used a GeForce RTX 4090, a Ryzen 9 7950X and driver 621.01. Studio allowed three frames in flight. Standard and Detail used the fixed pose at 24 seconds. Cinema sampled the minute in 140 steps per round. Two rounds each followed 64 warm-ups with 140 recorded frames. Offscreen FPS counts completed frames over total wall time, including waits. The separate replay at all 3,600 poses measured 574.11 offscreen FPS, with a median of 1.585 ms per frame. Presentation and encoding fall outside the timer. The film plays at 60 fps.</p>
+        </div>
+        <details><summary>Desktop Studio at seven light counts</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Desktop Studio Standard and Detail across seven lamp counts"><table><thead><tr><th scope="col">Lights</th><th scope="col">Standard ms</th><th scope="col">Detail ms</th><th scope="col">Standard FPS</th><th scope="col">Detail FPS</th></tr></thead><tbody><tr><th scope="row">1</th><td>0.6328</td><td>1.0844</td><td>1,432.63</td><td>827.73</td></tr><tr><th scope="row">128</th><td>0.6513</td><td>1.3865</td><td>1,378.14</td><td>662.74</td></tr><tr><th scope="row">256</th><td>0.6707</td><td>1.3978</td><td>1,357.16</td><td>657.10</td></tr><tr><th scope="row">512</th><td>0.7014</td><td>1.4203</td><td>1,286.55</td><td>644.66</td></tr><tr><th scope="row">1,024</th><td>0.7649</td><td>1.4633</td><td>1,192.59</td><td>631.02</td></tr><tr><th scope="row">2,048</th><td>0.8909</td><td>1.5514</td><td>1,017.75</td><td>587.50</td></tr><tr class="selected"><th scope="row">4,096</th><td>0.9708</td><td>1.5729</td><td>967.13</td><td>583.43</td></tr></tbody></table></div>
+          <p>Both FPS columns measure completed offscreen frames. Times are GPU medians.</p>
+        </details>
+        <div class="two compact"><h3>Inspect the rear figure</h3><p>At 512 lights, Detail smooths the bands across the torso and reveals the shadow behind the arm. Fine steps remain along the fingers and silhouettes.</p></div>
+        <div class="p-details">
+          <figure><img src="studio/desktop-4.png" alt="Standard mode with bands across a mannequin" loading="lazy" width="420" height="158"><figcaption>Standard · 10 seconds</figcaption></figure>
+          <figure><img src="studio/desktop-20.png" alt="Detail mode, with a smoother torso and a cast shadow on the wall" loading="lazy" width="420" height="158"><figcaption>Detail · same native crop</figcaption></figure>
+        </div>
+        <div class="two compact"><h3>Study 02 engine comparison</h3><p>A separate desktop test used the indexed Champ renderer with standard shadows and one frame in flight. Individual gives each active lamp its own projection. Raw DXR traces one camera sample and a diffuse bounce. RIS resamples eight direct light candidates. NVIDIA Ray Reconstruction (RR) takes 1440p in Quality, 1080p in Performance and 4K in Native. All rows output 4K. The engine series recorded GPU times only.</p></div>
+        <div class="scroll" tabindex="0" role="region" aria-label="RTX 4090 separate renderer intervals and Unreal RHI frame"><table><thead><tr><th scope="col">Engine test at 4,096</th><th scope="col">Frames</th><th scope="col">Median ms</th><th scope="col">P95 ms</th><th scope="col">GPU-equiv. FPS</th></tr></thead><tbody><tr><th scope="row">Champ · indexed</th><td>280</td><td>0.9144</td><td>0.9748</td><td>1,093.58</td></tr><tr><th scope="row">Individual lights</th><td>280</td><td>12.4815</td><td>14.4333</td><td>80.12</td></tr><tr><th scope="row">DXR · raw PT</th><td>280</td><td>1.2769</td><td>1.7162</td><td>783.13</td></tr><tr><th scope="row">DXR + RR Quality</th><td>280</td><td>4.4027</td><td>6.4102</td><td>227.13</td></tr><tr><th scope="row">DXR + RR Performance</th><td>140</td><td>2.9553</td><td>4.3069</td><td>338.38</td></tr><tr><th scope="row">DXR + RR Native</th><td>140</td><td>9.3076</td><td>11.2067</td><td>107.44</td></tr><tr><th scope="row">DXR · RIS</th><td>140</td><td>3.4703</td><td>4.7022</td><td>288.16</td></tr><tr><th scope="row">RIS + RR Quality</th><td>140</td><td>5.6340</td><td>7.7425</td><td>177.49</td></tr><tr><th scope="row">UE 5.8.2 · RHI frame</th><td>140</td><td>13.1162</td><td>14.7281</td><td>76.24</td></tr></tbody></table></div>
+        <p class="fine">Unreal Engine 5.8.2 measured its complete RHI GPU frame with MegaLights, inline hardware rays, temporal anti-aliasing and full viewport scale. Indirect lighting and reflections were off. The dedicated renderers time narrower workloads. Differences in materials and transport also limit comparisons across rows. The separate MegaLights pass took 6.759 ms and can overlap other work.</p>
+        <details><summary>Desktop engines at seven light counts</summary>
+          <p>Each cell gives median GPU milliseconds / GPU-equivalent FPS. Each run recorded 140 frames. At 4,096 lights, Champ, Individual, raw PT and RR Quality pooled two runs.</p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Desktop engine comparison in GPU ms and equivalent FPS"><table><thead><tr><th scope="col">Lights</th><th scope="col">Champ indexed</th><th scope="col">Raw PT</th><th scope="col">RR Quality</th><th scope="col">UE RHI frame</th></tr></thead><tbody><tr><th scope="row">1</th><td>0.632 / 1,582.76</td><td>1.176 / 850.66</td><td>4.346 / 230.08</td><td>4.781 / 209.15</td></tr><tr><th scope="row">128</th><td>0.646 / 1,547.64</td><td>1.251 / 799.15</td><td>4.300 / 232.57</td><td>6.796 / 147.15</td></tr><tr><th scope="row">256</th><td>0.714 / 1,401.09</td><td>1.258 / 794.60</td><td>4.333 / 230.81</td><td>7.078 / 141.28</td></tr><tr><th scope="row">512</th><td>0.697 / 1,434.01</td><td>1.208 / 827.60</td><td>4.525 / 221.02</td><td>7.478 / 133.72</td></tr><tr><th scope="row">1,024</th><td>0.756 / 1,323.26</td><td>1.290 / 775.05</td><td>4.348 / 230.00</td><td>8.230 / 121.50</td></tr><tr><th scope="row">2,048</th><td>0.887 / 1,127.77</td><td>1.258 / 794.60</td><td>4.348 / 229.97</td><td>10.144 / 98.58</td></tr><tr class="selected"><th scope="row">4,096</th><td>0.914 / 1,093.58</td><td>1.277 / 783.13</td><td>4.403 / 227.13</td><td>13.116 / 76.24</td></tr></tbody></table></div>
+        </details>
+        <div class="sources" aria-label="Earlier desktop source files"><span>RTX 4090 · Study 02</span><a href="data/desktop/Tables/API-STUDIO-pooled.csv" download>Desktop Studio CSV ↗</a><a href="data/desktop/Engine/engine-conditions.csv" download>Desktop engine CSV ↗</a><a href="data/desktop/Engine/engine-profiler.csv" download>UE scopes ↗</a><a href="data/desktop/Cinema/telemetry.csv" download>Full Studio replay ↗</a></div>
+      </section>
+    </article>
+    <div id="study02" class="eyebrow"><span>Study 02 / Earlier laptop measurements</span><span>Separate session</span></div>
+    <div class="intro p-archive">
+      <h2>One room.<br><em>Two APIs.</em></h2>
+      <div class="lead"><p>What changed when the same 4,096 lights moved from Direct3D 11 to Direct3D 12?</p>
+        <p>The rest of this page preserves Study 02. Its main test uses standard shadows.
+        The earlier Studio and external renderer runs have their own timing tables.</p>
+        <a class="jump" href="#studio">Inspect Studio shadows <span>↓</span></a>
+      </div>
+    </div>
+    <noscript>Enable JavaScript for interactive controls and Study 02 tables, or <a href="field-notes.pdf">open the PDF</a>.</noscript>
+    <div id="warning" role="status" hidden></div>
+    <section id="compare" aria-label="Compare 4K captures">
+      <div class="viewer">
+        <div id="photo">
+          <div class="layer"><img id="imageB" alt="Tuned Direct3D 12 gallery" src="frames/fast.png" width="3840" height="2160" draggable="false"></div>
+          <div class="layer" id="foreground"><img id="imageA" alt="Direct3D 11 gallery" src="frames/dx11.png" width="3840" height="2160" draggable="false"></div>
+          <div class="tag left"><b>A</b><span id="labelA">D3D11</span></div>
+          <div class="tag right"><span id="labelB">D3D12 tuned</span><b>B</b></div>
+          <div id="cut" aria-hidden="true"><span><svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 4-6 6 6 6m10 0 6-6-6-6"/></svg></span></div>
+          <input id="slider" type="range" min="0" max="100" step="0.5" value="50" aria-label="Percentage of picture showing view A">
+        </div>
+        <div class="tools">
+          <label><b>A</b><select id="a" aria-label="Left image"></select></label>
+          <button type="button" id="swap" aria-label="Swap images" title="Swap images">⇄</button>
+          <label><b>B</b><select id="b" aria-label="Right image"></select></label>
+          <div class="toggle zoom" role="group" aria-label="Zoom into a detail">
+            <button data-zoom="all" aria-pressed="true">Fit</button>
+            <button data-zoom="lights" aria-pressed="false">Lamps</button>
+            <button data-zoom="figure" aria-pressed="false">Figure</button>
+            <button data-zoom="feet" aria-pressed="false">Shadows</button>
+            <button data-zoom="floor" aria-pressed="false">Reflection</button>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><span id="load">Drag the divider or use the arrow keys. Both images show 4,096 lights at 24 s.</span>
+        <span><a id="openA" href="frames/dx11.png">A · 4K PNG ↗</a><a id="openB" href="frames/fast.png">B · 4K PNG ↗</a></span>
+      </div>
+      <div class="facts" id="facts" aria-label="Median GPU times at 4K with 4,096 lights"></div>
+    </section>
+
+    <section class="chapter" id="timing">
+      <div class="eyebrow"><span>01 / GPU time</span><span id="gpu"></span></div>
+      <div class="two">
+        <h2>One frame<br><em>at a time.</em></h2>
+        <p>With one frame in flight, the renderer waits for the GPU before starting the next frame. The first two rows compare the original with the port. The third adds only the selected shader changes.</p>
+      </div>
+      <div class="plot">
+        <div class="between"><h3>GPU time at 4K</h3><span class="eyebrow">3,840 × 2,160 &nbsp; / &nbsp; Depth 1</span></div>
+        <div class="pick"><span>Active lights</span><div id="populations" role="group" aria-label="Active lights in timing chart"></div></div>
+        <div class="legend"><span><i class="median-icon"></i>Median</span><span><i class="p95-icon"></i>95th percentile</span></div>
+        <div id="bars" aria-live="polite"></div>
+        <p class="finding" id="finding"></p>
+        <p class="fine">Equivalent FPS = 1,000 divided by median GPU milliseconds before rounding. This conversion excludes CPU work and display timing. P95 gives the time within which 95% of frames completed on the GPU.</p>
+      </div>
+      <div class="between subhead">
+        <h3>All seven light counts</h3>
+        <div class="toggle" role="group" aria-label="Units in the light count table">
+          <button data-unit="ms" aria-pressed="true">Median ms</button><button data-unit="fps" aria-pressed="false">Equivalent FPS</button>
+        </div>
+      </div>
+      <div id="counts" class="scroll" tabindex="0" aria-label="GPU results for all light counts"></div>
+      <p class="caption">The sweep activates lamps in rank order. The chosen count changes these measurements. The comparison images above always show the full ceiling.</p>
+    </section>
+
+    <section class="chapter" id="context">
+      <div class="eyebrow"><span>02 / Other renderers</span><span>Study 02 &nbsp; / &nbsp; 4,096 lights at 4K</span></div>
+      <div class="two">
+        <h2>One camera,<br><em>different work.</em></h2>
+        <p>We ran the path tracer and Unreal Engine again on this GPU. The camera, figures and light positions match. The materials, visibility tests and work inside each timer differ.</p>
+      </div>
+      <div class="between">
+        <h3>GPU frame time by renderer</h3><span class="eyebrow">4K output &nbsp; / &nbsp; GPU equivalents</span>
+      </div>
+      <div id="contextTable" class="scroll" tabindex="0" aria-label="Study 02 renderer timings and GPU-equivalent rates"></div>
+      <p class="fine">Champ uses the tuned D3D12 path at depth one, with standard shadows. The path tracer and Unreal each ran once after 64 warm-up frames. Equivalent FPS uses the median GPU time. The heavier line marks Unreal’s wider timing scope.</p>
+      <div class="scope-notes">
+        <div>
+          <h3>Path tracing</h3>
+          <p>Raw DXR traces one camera sample per pixel at 4K. NVIDIA DLSS Ray Reconstruction in Quality mode takes a 2,560 × 1,440 input and produces a 4K frame. Both paths trace a diffuse bounce.</p>
+          <p id="reconstruction"></p>
+        </div>
+        <div>
+          <h3>Unreal Engine 5.8</h3>
+          <p>The Unreal timer covers the entire engine GPU frame. MegaLights is one part of that frame. Its profiler interval can overlap other work.</p>
+          <p id="engineTime"></p>
+        </div>
+      </div>
+      <p class="caption"><span>These runs put the timings in context. Image quality differs across renderers.</span><span><a href="data/context.csv">Source CSV ↗</a><a href="data/context-evidence.txt">Run evidence ↗</a></span></p>
+    </section>
+  </div>
+
+  <section class="dark" id="throughput">
+    <div class="wrap">
+      <div class="eyebrow"><span>03 / Measured throughput</span><span>Offscreen &nbsp; / &nbsp; Depth 3</span></div>
+      <div class="two">
+        <h2>Frames<br><em>completed.</em></h2>
+        <p>Now the CPU can submit up to three frames before waiting. We divide completed frames by elapsed wall time. This measures the whole offscreen run, including submission and the final wait for the GPU.</p>
+      </div>
+      <div class="between">
+        <h3>Measured offscreen FPS</h3>
+        <div class="toggle" role="group" aria-label="Throughput resolution">
+          <button data-width="3840" aria-pressed="true">4K</button><button data-width="1920" aria-pressed="false">1080p</button>
+        </div>
+      </div>
+      <div class="throughput-grid" id="throughputGrid" aria-live="polite"></div>
+      <p class="fine">The wall-time column gives average milliseconds per completed frame. GPU time is the median of the GPU timestamps in the same run. Pipelining can overlap CPU and GPU work. Game simulation, presentation and frame generation are outside this test.</p>
+      <div id="moving" hidden>
+        <div class="two compact">
+          <h3>The ceiling in motion</h3>
+          <p>At 4K with 4,096 lights, each run samples the full 32-second wave in 140 steps. These are simulation times. The wall clock measures how quickly the renderer processes those poses.</p>
+        </div>
+        <div class="scroll" id="motion" tabindex="0" aria-label="Measured offscreen throughput in motion"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="chapter" id="shaders">
+      <div class="eyebrow"><span>04 / The lighting model</span><span>Same geometry &nbsp; / &nbsp; Same camera</span></div>
+      <div class="two">
+        <h2>Sharing<br><em>the shadows.</em></h2>
+        <p>Champ draws every active lamp. For direct light and shadows it keeps eight strong accents separate and combines neighbouring lamps in 128 groups. That gives the full ceiling 136 shadow views.</p>
+      </div>
+      <figure class="scheme">
+        <div>
+          <svg viewBox="0 0 248 116" aria-hidden="true" id="block"></svg>
+          <h3>Group nearby lights</h3>
+          <p>Each 4 × 8 block adds the lamps’ red, green and blue power. Brighter lamps pull the shared position closer.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 248 116" aria-hidden="true">
+            <path d="M18 98H230M42 98 124 13l82 85" fill="none" stroke="#969e99" stroke-width="1.2"/>
+            <path d="m107 57 34 0 19 41H88z" fill="#227f8b" opacity=".22"/>
+            <path d="M86 98h76" stroke="#227f8b" stroke-width="3"/>
+            <path d="m124 14-38 84m38-84 38 84" stroke="#227f8b" stroke-dasharray="3 4"/>
+            <rect x="104" y="52" width="40" height="10" rx="5" fill="#1d211f"/>
+            <use href="#sun" x="112" y="2" width="24" height="24"/>
+          </svg>
+          <h3>Project one shadow</h3>
+          <p>A shared map tests visibility for the whole group. If an arm hides just one lamp, the floor can look too bright or too dark.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 248 116" aria-hidden="true" id="rays"></svg>
+          <h3>Check the reflection</h3>
+          <p>The floor mirrors the figures and the ceiling. The optional angular index skips lamp rows that a ray cannot reach, including reflected rays.</p>
+        </div>
+      </figure>
+      <div class="two compact">
+        <h3>Which shader changes help?</h3>
+        <p id="choice"></p>
+      </div>
+      <div id="ablation" class="scroll" tabindex="0" aria-label="Shader combinations tested at 4K"></div>
+      <p class="fine">4,096 lights at 4K, one frame in flight. All pass times are medians in milliseconds. Lighting includes lamp preparation and shadows. Model rendering includes the mirror. Resolve combines the room, visible fixtures and reflections. Medians need not add up to the median frame time.</p>
+      <details>
+        <summary>What the shader switches do</summary>
+        <dl>
+          <dt>1 · Wave sums</dt><dd>A GPU wave sums the block’s light and position when all 32 cells fit. A change in addition order can affect rounding.</dd>
+          <dt>2 · Active lights</dt><dd>Direct lighting skips inactive groups before checking shadows. It also avoids redundant loads in a partial batch.</dd>
+          <dt>4 · Angular index</dt><dd>Each frame, 512 KiB of extra storage records which ceiling rows might affect a ray. Camera rays and mirror rays have separate masks. The renderer still evaluates the glass, halo and cable wherever they can contribute.</dd>
+          <dt>8 · Lean resolve</dt><dd>This alternative skips dark lamps and checks the vertical reach of halos without building the index. It runs separately from switch 4.</dd>
+        </dl>
+      </details>
+    </section>
+
+    <section class="chapter" id="studio">
+      <div class="eyebrow"><span>05 / Champ Studio</span><span>Separate shadow study &nbsp; / &nbsp; Native 4K crops</span></div>
+      <div class="two">
+        <h2>Where shadows<br><em>meet the floor.</em></h2>
+        <p>Studio spends more work on the eight accent lights. Drag each divider to compare standard and detailed shadows under the same lighting. The remaining 128 groups keep their original shadow maps.</p>
+      </div>
+      <div class="body-detail">
+        <figure>
+          <div class="shadow-photo" id="bodyPhoto">
+            <div class="layer"><img src="studio/body-after.png" alt="Mannequin with Studio detail enabled" width="940" height="728" loading="lazy" draggable="false"></div>
+            <div class="layer before"><img src="studio/body-before.png" alt="Mannequin with standard shadows" width="940" height="728" loading="lazy" draggable="false"></div>
+            <div class="tag left">Standard</div><div class="tag right">Detail</div>
+            <div class="divider" aria-hidden="true"><span>‹&nbsp; ›</span></div>
+            <input id="bodySlider" type="range" min="0" max="100" step="0.5" value="50" aria-label="Mannequin comparison, percentage showing standard shadows">
+          </div>
+          <figcaption class="caption"><span>Cinema · 0 s · 4,096 lights</span><span><a href="studio/body-before.png">Standard ↗</a><a href="studio/body-after.png">Detail ↗</a></span></figcaption>
+        </figure>
+        <div class="detail-copy">
+          <h3>The figure</h3>
+          <p>Look at the front figure’s shoulder and the silhouette on the back wall. This pair uses the opening cinema lighting, first with standard shadows and then with detail enabled.</p>
+          <p>The standard renderer casts shadows with simplified geometry and 256 × 256 tiles. For the accents, Studio uses the full mesh and checks four nearby depths per vertex in a 1,024 × 1,024 map.</p>
+          <p>Eight subpixel tests smooth the visible silhouette. Studio can reuse that coverage while the camera and figures stay fixed.</p>
+          <p class="fine">Keyboard controls · Tab to a divider, then use the arrows. Home shows Detail and End shows Standard.</p>
+        </div>
+      </div>
+      <div class="two compact floor-copy">
+        <h3>The contact shadow</h3>
+        <p>Follow the shadow left from the front foot across the gold lines. Studio projects the full mesh onto the floor for each accent. One bit per light records which shadows cover a pixel. A 5 × 5 filter softens the transition.</p>
+      </div>
+      <figure>
+        <div class="shadow-photo" id="floorPhoto">
+          <div class="layer"><img src="studio/floor-after.png" alt="Floor contact shadows from Studio’s detailed accent projections" width="1560" height="558" loading="lazy" draggable="false"></div>
+          <div class="layer before"><img src="studio/floor-before.png" alt="Floor contact shadows from the standard renderer" width="1560" height="558" loading="lazy" draggable="false"></div>
+          <div class="tag left">Standard</div><div class="tag right">Detail</div>
+          <div class="divider" aria-hidden="true"><span>‹&nbsp; ›</span></div>
+          <input id="floorSlider" type="range" min="0" max="100" step="0.5" value="50" aria-label="Floor comparison, percentage showing standard shadows">
+        </div>
+        <figcaption class="caption"><span>Floor · 10 s · 512 lights</span><span><a href="studio/floor-before.png">Standard ↗</a><a href="studio/floor-after.png">Detail ↗</a></span></figcaption>
+      </figure>
+      <div class="two compact">
+        <h3>What does detail cost?</h3>
+        <p id="studioCost"></p>
+      </div>
+      <div id="studioTable" class="scroll" tabindex="0" aria-label="Standard and detailed shadows in the Studio test"></div>
+      <p class="fine">The Studio test compares mask 4 with mask 20 at 24 seconds in the same build at queue depth three. Times are median GPU milliseconds. FPS is measured offscreen throughput. Each configuration ran twice with 64 warm-up and 140 recorded frames per round.</p>
+      <p class="fine" id="scopeStudio"></p>
+      <details>
+        <summary>What still uses approximations?</summary>
+        <p>Wall projections still use simplified casters. The grouped lights share visibility and the indirect light remains approximate. These crops reveal differences between settings. They cannot establish agreement with a physically accurate reference.</p>
+        <p>Studio reuses the same 8 MiB atlas four accents at a time. It also allocates a visibility mask, a coverage mask and room lighting data. The two 8-bit masks together use about 15.8 MiB at 4K.</p>
+        <p>The 940 × 728 figure crops compare masks 36 and 52 with cinematic lighting. The 1,560 × 558 floor crops compare masks 4 and 20 with the original wave. The timing table uses a separate fixed pose.</p>
+      </details>
+    </section>
+  </div>
+  <section class="dark" id="cinema">
+    <div class="wrap">
+      <div class="eyebrow"><span>Studio / Cinema</span><span>60 seconds &nbsp; / &nbsp; 4,096 lights</span></div>
+      <div class="two">
+        <h2>A slower<br><em>wave of light.</em></h2>
+        <p>All 4,096 lamps stay active. The ceiling moves through a minute-long cycle as colour and exposure shift. These four previews show the same camera and the detailed Studio shadows.</p>
+      </div>
+      <div class="contact-sheet">
+        <a href="studio/cinema-0.jpg"><img src="studio/cinema-0.jpg" width="1280" height="720" loading="lazy" alt="Studio lighting at the start of the wave"><span>00:00 <b>↗</b></span></a>
+        <a href="studio/cinema-16.jpg"><img src="studio/cinema-16.jpg" width="1280" height="720" loading="lazy" alt="Studio lighting at 16 seconds"><span>00:16 <b>↗</b></span></a>
+        <a href="studio/cinema-30.jpg"><img src="studio/cinema-30.jpg" width="1280" height="720" loading="lazy" alt="Studio lighting at 30 seconds"><span>00:30 <b>↗</b></span></a>
+        <a href="studio/cinema-46.jpg"><img src="studio/cinema-46.jpg" width="1280" height="720" loading="lazy" alt="Studio lighting at 46 seconds"><span>00:46 <b>↗</b></span></a>
+      </div>
+      <div class="two compact">
+        <h3>Sampling the minute at 4K</h3>
+        <p id="cinemaRate"></p>
+      </div>
+      <p class="fine">Studio mask 52 · Each of two rounds samples the full 60-second cycle in 140 steps at queue depth three. The measurement excludes video capture and encoding. The film plays at 60 fps. Open a still to see the 1,280 × 720 preview.</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="chapter" id="images">
+      <div class="eyebrow"><span>06 / Pixel comparisons</span><span>Native 4K &nbsp; / &nbsp; RGB levels 0–255</span></div>
+      <div class="two">
+        <h2>Beyond<br><em>the slide.</em></h2>
+        <p>Two images can look identical at screen size and still differ at a shadow edge. These checks return to the three standard-shadow renders in Study 02. They isolate the API port and shader tuning from the Studio changes.</p>
+      </div>
+      <div class="between">
+        <h3>Differences at 24 seconds</h3>
+        <div class="toggle" role="group" aria-label="Image comparison pair">
+          <button data-pair="dx12" aria-pressed="true">Port vs original</button>
+          <button data-pair="fast" aria-pressed="false">Tuned vs port</button>
+        </div>
+      </div>
+      <div id="imageStats" class="scroll" tabindex="0" aria-label="Full-frame pixel differences"></div>
+      <p class="fine">RGB RMS is the root mean square of the channel differences. P99 bounds 99% of absolute channel differences. Max is the largest absolute difference. A pixel counts as changed if any RGB channel differs.</p>
+      <details id="otherChecks" hidden>
+        <summary>Other moments at 4,096 lights</summary>
+        <div id="otherTimes" class="scroll" tabindex="0" aria-label="Pixel differences at other times"></div>
+        <p>Each row compares a pair of stills at the same instant. This check cannot establish stability in motion.</p>
+      </details>
+      <details id="flagChecks" hidden>
+        <summary>Lighting controls</summary>
+        <div id="flags" class="scroll" tabindex="0" aria-label="Pixel differences with lighting controls"></div>
+        <p>Individual gives every active lamp a separate shadow projection. The other controls independently disable shadows or the indirect lighting approximation.</p>
+      </details>
+    </section>
+
+    <section class="chapter" id="method">
+      <div class="eyebrow"><span>07 / Method</span><span>Limits &amp; source tables</span></div>
+      <div class="two">
+        <h2>How to read<br><em>the results.</em></h2>
+        <p id="methodLead">These results describe a single machine and a single gallery. The two API paths also use different shader compilers and resource management, so the timings cannot isolate the cost of the API alone.</p>
+      </div>
+      <details open>
+        <summary>What stayed the same?</summary>
+        <p>Seventeen mannequins share one camera, the same room and the same ranked ceiling lights. Champ uses simplified shadow casters, a reused depth atlas and approximate indirect illumination. The shader comparison keeps this lighting model fixed. It measures agreement with the port, which can retain errors from the original renderer.</p>
+      </details>
+      <details>
+        <summary>What can affect the measurements?</summary>
+        <p>Driver scheduling, clock speeds, thermal limits and other desktop activity can all change the results. Small differences between runs may have little predictive value. An offscreen rate does not predict a game’s displayed FPS or input latency.</p>
+        <p id="sampling"></p>
+      </details>
+      <aside class="history" id="history" hidden>
+        <div class="eyebrow"><span>Archive / Study 01</span><span>Separate session</span></div>
+        <h3>Earlier rendering experiments</h3>
+        <p>These 4K GPU timings at 4,096 lights come from an earlier study. Its path tracer, NVIDIA Ray Reconstruction and Unreal MegaLights runs used different rendering work. Unreal includes the complete engine GPU frame. Keep these records separate from the API comparison above.</p>
+        <details><summary>View historical GPU timings</summary>
+          <div class="scroll" id="historical" tabindex="0" aria-label="Historical GPU timings"></div>
+          <p>The earlier reconstruction times varied substantially and need independent replication. These GPU equivalents describe that session alone.</p>
+        </details>
+      </aside>
+      <a class="report" href="field-notes.pdf">Read Study 03 field notes <span>PDF ↗</span></a>
+      <div class="sources" aria-label="Download the source tables">
+        <span>Study 02 data</span>
+        <a href="data/summary.csv" download>Timing CSV</a>
+        <a href="data/context.csv" download>Other renderers CSV</a>
+        <a href="data/studio.csv" download>Studio CSV</a>
+        <a href="data/motion.csv" download>Motion CSV</a>
+        <a href="data/ablation.csv" download>Shaders CSV</a>
+        <a href="data/images.csv" download>Images CSV</a>
+        <a href="data/historical.csv" download>Archive CSV</a>
+        <a href="data/run.json" download>Run JSON</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap head">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#sun"/></svg>CHAMP<span>12</span></a>
+  <span>Défilé / Studies 03 and 02</span>
+  <div class="footer-links"><a href="https://github.com/therealshulgin/Etiennes">Source code ↗</a><a href="https://github.com/therealshulgin/Etiennes/blob/main/REPORT.md">Report ↗</a><a href="https://github.com/therealshulgin/Etiennes/blob/main/LICENSE-CODE.md">License ↗</a></div>
+  <a href="#top">Back to top ↑</a>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+cut,file,mask,video_frames,video_packets,distinct_video_pts,fps,duration_s,width,height,time_base,first_pts,last_pts,codec,pixel_format,audio,audio_duration_s,drops,duplicates,first_lights,last_lights,lamp_rows,sha256
+cinematic,Champ-Cinematic-4K60.mp4,52,3600,3600,3600,60,60,3840,2160,1/15360,0,921344,H.264 High,yuv420p,AAC stereo 48 kHz,60.0,0,0,4096,4096,3600,22a3c17b750e9235eb2f988df6ea1ccff3063e44861c4db941361ac530907cef
+clean,Champ-4K60.mp4,20,1800,1800,1800,60,30,3840,2160,1/15360,0,460544,H.264 High,yuv420p,Silent,,0,0,1,4096,1800,9d6482fe033d11787b20b87f21deafb6163e8de44dadfa88e6bf4a3a94df30bc
+showcase,Champ-Showcase-4K60.mp4,20,1800,1800,1800,60,30,3840,2160,1/15360,0,460544,H.264 High,yuv420p,AAC stereo 48 kHz,30.0,0,0,1,4096,1800,03faa4a441b4eff6218f7366886e2a3a9e92385a54e476ad2ef58b23cb1cd28b
