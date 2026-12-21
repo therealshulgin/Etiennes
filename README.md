@@ -2,7 +2,7 @@
 
 **Thousands of light sources at near-zero cost**
 
-[**Benchmarks**](benchmarks/) · [Compare shadows](#quality) · [Project page ↗](https://therealshulgin.github.io/Etiennes/) · [Film with sound](https://therealshulgin.github.io/Etiennes/#film) · [Download 4K60](https://github.com/therealshulgin/Etiennes/releases/download/defile/Etiennes-Defile-4K60.mp4) · [**Quick start**](src/README.md#quick-start) · [**Roadmap**](ROADMAP.md)
+[**Benchmarks**](benchmarks/) · [Compare shadows](#quality) · [Film with sound](https://therealshulgin.github.io/Etiennes/#film) · [Download 4K60](https://github.com/therealshulgin/Etiennes/releases/download/defile/Etiennes-Defile-4K60.mp4) · [**Quick start**](src/README.md#quick-start) · [**Roadmap**](ROADMAP.md)
 
 <a href="https://therealshulgin.github.io/Etiennes/studio/defile-silent.mp4">
   <picture>
