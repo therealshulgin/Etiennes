@@ -19,7 +19,7 @@ In our 4K gallery benchmark, Etienne's used **about a quarter of the GPU time** 
 
 ## How it works
 
-**Etienne's renders 4,096 moving lamps with 136 shadow views.** Each lamp keeps its own position, color and brightness, so you can still pick out individual bulbs overhead and in the floor reflection.
+In our demo, **Etienne's renders 4,096 moving lamps with 136 shadow views.** Each lamp keeps its own position, color and brightness, so you can still pick out individual bulbs overhead and in the floor reflection.
 
 Eight accent lights cast their own shadows. The GPU divides the ceiling into **128 blocks of 4 × 8 lamp positions**. Every frame, it [combines the remaining lamps in each block](src/Champ12/Prism/shaders/Field.hlsli#L89-L120) into one virtual light. It sums their red, green and blue intensities and places the light at their brightness-weighted center. As one side of the block brightens, the center shifts toward it.
 
