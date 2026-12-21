@@ -51,15 +51,15 @@ All crops come from the moving benchmark with identical coordinates and original
 
 ## How it works
 
-In the [released Direct3D 12 demo](src/Champ12/Prism/), **Etienne's renders 4,096 moving lamps with 136 shadow views.** Each lamp keeps its own position, color and brightness, so you can still pick out individual bulbs overhead and in the floor reflection.
+**Etienne's lets many lights share the work of illuminating a surface.** Each source keeps its own position, color and brightness. You can still see every bulb, even when a single lighting calculation represents a whole group.
 
-Eight accent lights cast their own shadows. The GPU divides the ceiling into **128 blocks of 4 × 8 lamp positions**. Every frame, it [combines the remaining lamps in each block](src/Champ12/Prism/shaders/Field.hlsli#L89-L120) into one virtual light. It sums their red, green and blue intensities and places the light at their brightness-weighted center. As one side of the block brightens, the center shifts toward it.
+Imagine a row of lamps shining through a doorway. From one point on the floor, you can see the entire row. A little farther along, the doorframe hides half of it. **The challenge is knowing when one shadow test can stand in for many.**
 
-To shade a point on a mannequin's shoulder, the GPU [checks whether light from each block can reach it](src/Champ12/Prism/shaders/Visibility.hlsli#L117-L154). **One shadow test can cover up to 32 lamps.** That's why doubling the active lamp count from 2,048 to 4,096 leaves the number of shadow views unchanged. If a hand hides only a few lamps in a block, this approximation can merge several distinct shadows into one.
+Etienne's keeps dominant lights separate and [combines nearby sources](src/Champ12/Prism/shaders/Field.hlsli#L89-L120) into representative lights. Each representative carries the sum of its members’ RGB intensities and sits at their brightness-weighted center. The renderer [tests visibility](src/Champ12/Prism/shaders/Visibility.hlsli#L117-L154) toward that center, then uses the result to shade the surface.
 
-In that version, the camera and mannequins stay still. At startup, the renderer identifies which surfaces appear in the camera view or the floor reflection and which triangles could cast shadows as the eight accent lights move.
+At the edge of the doorway, a single test can make the whole group appear or disappear at once. The [hybrid approach](MOTION.md#what-did-each-timer-include) also estimates how widely the light is spread and checks smaller groups where visibility is mixed. This lets part of the light through while the rest stays blocked.
 
-The moving prototype also estimates how widely a group's light is spread. This matters when part of the group lights a shoulder while the rest lies behind its surface. At mixed shadow edges it checks four smaller regions. For the strongest individual lights, it models the length of the glowing tube to soften the shadow on the body.
+With a fixed group budget, adding sources can leave the number of main shadow views unchanged. The trade-off is detail. The more the sources differ in direction or visibility, the harder it is for one representative to capture their individual shadows.
 
 ## Earlier studies
 
