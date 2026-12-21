@@ -19,9 +19,13 @@ In our 4K gallery benchmark, Etienne's used **about a quarter of the GPU time** 
 
 ## How it works
 
-A wave of light passes over a row of mannequins. Watch the shoulders, the wall behind them and the reflections on the floor. Eight accent lights cast individual shadows. The other lamps share 128 shadow views.
+**Etienne's renders 4,096 moving lamps with 136 shadow views.** Each lamp keeps its own position, color and brightness, so you can still pick out individual bulbs overhead and in the floor reflection.
 
-The camera and the figures stay still. At startup, the renderer finds the surfaces visible to the camera or in the mirrored floor. It also checks each accent light’s entire path to find which triangles could cast a shadow. Adjacent pixels share part of the shadow filtering work.
+Eight accent lights cast their own shadows. The GPU divides the ceiling into **128 blocks of 4 × 8 lamp positions**. Every frame, it [combines the remaining lamps in each block](src/Champ12/Prism/shaders/Field.hlsli#L89-L120) into one virtual light. It sums their red, green and blue intensities and places the light at their brightness-weighted center. As one side of the block brightens, the center shifts toward it.
+
+To shade a point on a mannequin's shoulder, the GPU [checks whether light from each block can reach it](src/Champ12/Prism/shaders/Visibility.hlsli#L117-L154). **One shadow test can cover up to 32 lamps.** That's why doubling the active lamp count from 2,048 to 4,096 leaves the number of shadow views unchanged. If a hand hides only a few lamps in a block, this approximation can merge several distinct shadows into one.
+
+In this demo, the camera and mannequins stay still. At startup, the renderer identifies which surfaces appear in the camera view or the floor reflection and which triangles could cast shadows as the eight accent lights move.
 
 [<img src="docs/studio/desktop-4.png" width="49%" alt="Standard shadows at ten seconds, with visible bands across the figure">](https://therealshulgin.github.io/Etiennes/#studio) [<img src="docs/studio/desktop-20.png" width="49%" alt="Detailed shadows at the same instant, with smoother shading on the torso and wall">](https://therealshulgin.github.io/Etiennes/#studio)
 
