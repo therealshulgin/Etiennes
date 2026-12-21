@@ -61,10 +61,6 @@ In that version, the camera and mannequins stay still. At startup, the renderer 
 
 The moving prototype also estimates how widely a group's light is spread. This matters when part of the group lights a shoulder while the rest lies behind its surface. At mixed shadow edges it checks four smaller regions. For the strongest individual lights, it models the length of the glowing tube to soften the shadow on the body.
 
-[<img src="docs/studio/desktop-4.png" width="49%" alt="Standard shadows at ten seconds, with visible bands across the figure">](https://therealshulgin.github.io/Etiennes/#studio) [<img src="docs/studio/desktop-20.png" width="49%" alt="Detailed shadows at the same instant, with smoother shading on the torso and wall">](https://therealshulgin.github.io/Etiennes/#studio)
-
-*Standard shadows on the left, detailed shadows on the right. Both crops come from the same 4K view at ten seconds. [Compare the captures ↗](https://therealshulgin.github.io/Etiennes/#studio)*
-
 ## Earlier studies
 
 <details>
