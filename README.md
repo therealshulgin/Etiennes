@@ -13,9 +13,9 @@
 
 Etienne's renders this scene at **native 4K in 1.123 ms** of median GPU time on an RTX 4090 at the fixed 24-second pose. Across the moving sequence the renderer completed **796.49 frames per second** offscreen. The counter in the film shows the rolling 60-frame average before encoding.
 
-In our 4K gallery benchmark, Etienne's outperformed the real-time ray tracing configurations we tested, using **11.89% less GPU time than raw DXR path tracing**. In separate tests on the same GPU, DXR with NVIDIA Ray Reconstruction took 4.403 ms and Unreal Engine 5’s MegaLights pass took 6.759 ms. These timings cover different workloads. The optimized renderer matched **every RGB pixel** of the Studio reference across all 3,600 frames.
+In our 4K gallery benchmark, Etienne's used **about a quarter of the GPU time** recorded for path tracing with NVIDIA DLSS Ray Reconstruction (4.403 ms). Unreal Engine 5’s MegaLights pass took 6.759 ms. Both figures come from earlier tests on the same RTX 4090 and cover different workloads. The optimized renderer matched **every RGB pixel** of the Studio reference across all 3,600 frames.
 
-[Direct3D 12](src/Champ12/Prism/) · [Direct3D 11](src/Champ/Defile/) · [Raw DXR](src/Bench/PT/) · [Technical report](REPORT.md) · [Measurements](docs/data/)
+[Direct3D 12](src/Champ12/Prism/) · [Direct3D 11](src/Champ/Defile/) · [Technical report](REPORT.md) · [Measurements](docs/data/)
 
 ## How it works
 
@@ -35,16 +35,17 @@ The benchmark calls the reference build **Studio** and the optimized build **Pri
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Prism · Detail | 03 · current | 280 | 1.1233 | 1.4653 | 890.21 |
 | Studio · Detail | 03 · current | 280 | 1.5636 | 1.9220 | 639.53 |
-| Raw DXR · 1 spp | 03 · current | 280 | 1.2749 | 1.6691 | 784.39 |
-| DXR + RR Quality | 02 · earlier | 280 | 4.4027 | 6.4102 | 227.13 |
+| Path tracing + DLSS RR · Quality | 02 · earlier | 280 | 4.4027 | 6.4102 | 227.13 |
 | UE 5.8.2 · RHI frame (MegaLights) | 02 · earlier | 140 | 13.1162 | 14.7281 | 76.24 |
 
-The first three rows use the same fixed pose. Studio and Prism share the same rendering objective. Raw DXR traces one camera sample and a diffuse bounce without denoising. The earlier tests used NVIDIA Ray Reconstruction from 1440p and a broader Unreal Engine GPU frame with MegaLights. The separate MegaLights pass took 6.759 ms and can overlap other work.
+Studio and Prism render the same fixed pose with detailed shadows. In the earlier tests, NVIDIA DLSS Ray Reconstruction in Quality mode reconstructed a 4K image from a 1440p input. The Unreal Engine row covers the entire RHI GPU frame, including the MegaLights pass, which can overlap other work.
 
 **GPU-equivalent FPS** divides 1,000 by the median GPU time in milliseconds. Prism completed **723.11 FPS offscreen** in the fixed test with one frame in flight. The moving replay allowed three. These measurements exclude display presentation.
 
 <details>
-<summary>All seven light counts and the alternating trials</summary>
+<summary>All seven light counts, DXR control and alternating trials</summary>
+
+The [native DXR control](src/Bench/PT/) traces one camera sample per pixel and one diffuse bounce without denoising. At 4,096 lights, its 280 frames had a median GPU time of 1.2749 ms, a P95 of 1.6691 ms and a GPU-equivalent rate of 784.39 FPS.
 
 | Lights | Prism ms | Studio ms | Raw DXR ms | Prism eq. FPS | Studio eq. FPS | DXR eq. FPS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
