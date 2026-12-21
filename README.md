@@ -1,6 +1,6 @@
 # Etienne's
 
-**4,096 moving lights. Seventeen figures. One minute in a gallery.**
+**Thousands of light sources at near-zero cost**
 
 [**Project page ↗**](https://therealshulgin.github.io/Etiennes/) · [Film with sound](https://therealshulgin.github.io/Etiennes/#film) · [Download 4K60](https://github.com/therealshulgin/Etiennes/releases/download/defile/Etiennes-Defile-4K60.mp4) · [Benchmarks](https://therealshulgin.github.io/Etiennes/#desktop) · [Build guide](src/README.md) · [Field notes · PDF](https://therealshulgin.github.io/Etiennes/field-notes.pdf)
 
@@ -30,6 +30,8 @@ The camera and the figures stay still. At startup, the renderer finds the surfac
 ## RTX 4090 at 4,096 lights
 
 The benchmark calls the reference build **Studio** and the optimized build **Prism**. The optimization cut median GPU time by **28.16%** at 4,096 lights.
+
+In this fixed view, doubling the number of lights from 2,048 to 4,096 added **0.0205 ms** to the median GPU time, from 1.1028 to 1.1233 ms. Both settings use the same 136 shadow views.
 
 | 4,096 lights · 4K | Study | Frames | Median ms | P95 ms | GPU-equiv. FPS |
 | --- | ---: | ---: | ---: | ---: | ---: |
