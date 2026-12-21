@@ -59,7 +59,7 @@ Etienne's keeps dominant lights separate and [combines nearby sources](src/Champ
 
 At the edge of the doorway, a single test can make the whole group appear or disappear at once. The [hybrid approach](MOTION.md#what-did-each-timer-include) also estimates how widely the light is spread and checks smaller groups where visibility is mixed. This lets part of the light through while the rest stays blocked.
 
-With a fixed group budget, adding sources can leave the number of main shadow views unchanged. The trade-off is detail. The more the sources differ in direction or visibility, the harder it is for one representative to capture their individual shadows.
+With a fixed group budget, adding sources can leave the number of main shadow views unchanged.
 
 ## Earlier studies
 
