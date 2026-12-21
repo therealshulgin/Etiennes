@@ -9,25 +9,25 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://therealshulgin.github.io/Etiennes/">
   <meta property="og:title" content="Etienne's — Défilé">
-  <meta property="og:description" content="4,096 moving lights. Seventeen figures. Watch the 60-second film, compare 4K shadows and explore frame timings on two GPUs.">
-  <meta property="og:image" content="https://therealshulgin.github.io/Etiennes/studio/prism-4090.jpg">
-  <meta property="og:image:alt" content="Warm light falls from a moving canopy over seventeen figures and a mirrored floor.">
+  <meta property="og:description" content="Watch 4,096 lights sweep across the gallery. Compare the shadows at three moments and explore the RTX 4090 results with eight moving figures.">
+  <meta property="og:image" content="https://therealshulgin.github.io/Etiennes/studio/motion-poster.jpg">
+  <meta property="og:image:alt" content="A wave of suspended lights above seventeen figures in a gallery with a reflective floor.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="description" content="Etienne's is a real-time lighting method. Compare two builds in a 4K gallery under 4,096 moving lamps. Inspect direct GPU timings, offscreen throughput, a fresh path tracing run and RGB checks.">
+  <meta name="description" content="Etienne's lights a 4K gallery with 4,096 moving lamps. Compare image details and RTX 4090 timings with DXR path tracing, NVIDIA Ray Reconstruction and Unreal Engine with MegaLights.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23e74720' stroke-width='3' d='M16 1v10m0 10v10M1 16h10m10 0h10M5 5l7 7m8 8 7 7M5 27l7-7m8-8 7-7'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=04">
   <script defer src="data/results.js"></script>
-  <script defer src="study.js"></script>
+  <script defer src="study.js?v=04"></script>
 </head>
 <body id="top">
-<a class="skip" href="#desktop">Skip to measurements</a>
+<a class="skip" href="#motion">Skip to measurements</a>
 <svg class="defs" aria-hidden="true"><symbol id="sun" viewBox="0 0 32 32"><path stroke="currentColor" stroke-width="3" d="M16 1v10m0 10v10M1 16h10m10 0h10M5 5l7 7m8 8 7 7M5 27l7-7m8-8 7-7"/></symbol></svg>
 <header class="wrap head">
   <a class="brand" href="#top"><svg aria-hidden="true"><use href="#sun"/></svg>CHAMP<span>12</span></a>
   <nav aria-label="Study sections">
-    <a href="#desktop">RTX 4090</a><a href="#prism-time">Paired test</a><a href="#laptop">Laptop</a><a href="#prism-check">Pixel checks</a><a href="#study02">Study 02</a><a href="#compare">Renders</a><a href="#studio">Shadows</a>
+    <a href="#motion">RTX 4090</a><a href="#motion-compare">Compare shadows</a><a href="#desktop">Fixed gallery</a><a href="#laptop">Laptop</a><a href="#study02">Study 02</a><a href="#compare">Renders</a>
   </nav>
-  <div class="top-links"><a class="pdf" href="field-notes.pdf">PDF <span>↗</span></a>
+  <div class="top-links"><a class="pdf" href="field-notes.pdf" aria-label="Study 03 field notes, PDF">PDF 03 <span>↗</span></a>
     <a class="pdf" href="https://github.com/therealshulgin/Etiennes">GitHub <span>↗</span></a></div>
 </header>
 <main>
@@ -36,43 +36,124 @@
     <article id="prism" aria-labelledby="p-name">
       <div class="intro">
         <div>
-          <p class="kicker">Défilé &nbsp; / &nbsp; Rendering study 03</p>
+          <p class="kicker">Défilé &nbsp; / &nbsp; Rendering study 04</p>
           <h1 id="p-name"><em>Etienne's</em></h1>
           <p class="method-sub">A real-time lighting method for thousands of moving lamps.</p>
         </div>
         <div class="lead">
-          <p>With 4,096 lights at native 4K, Etienne's took 1.123 ms on the RTX 4090. At this fixed pose, median GPU time fell by 28.16% compared with the reference build.</p>
-          <p>Watch the shadows move across seventeen figures in a minute of changing light. The reference build, Studio, and the optimized build, Prism, matched pixel for pixel throughout the film.</p>
-          <a class="jump" href="#desktop">Compare GPU times <span>↓</span></a>
-          <a class="jump" href="#film">Watch the film <span>↓</span></a>
+          <p>Eight figures move beneath 4,096 animated lamps. Etienne's rendered the scene at native 4K in 3.322 ms of median GPU time on an RTX 4090.</p>
+          <p>In the film, all seventeen figures stand still so you can follow the light. The benchmark sets eight of them in motion to see how their shadows change.</p>
+          <a class="jump" href="#motion">Compare GPU times <span>↓</span></a>
+          <a class="jump" href="#motion-compare">Inspect the shadows <span>↓</span></a>
         </div>
       </div>
       <div class="p-cover">
         <video id="film" controls playsinline preload="none" width="1920" height="1080"
-          poster="studio/cinema-30.jpg" aria-label="Défilé, a 60-second lighting sequence on RTX 4090, music without dialogue. The counter shows offscreen throughput.">
-          <source src="studio/Etiennes-4090-1080p60.mp4" type="video/mp4">
+          poster="studio/motion-poster.jpg" aria-label="Défilé. A wave of light passes over seventeen stationary figures. Music without dialogue." aria-describedby="film-counter">
+          <source src="studio/Etiennes-4090-1080p60.mp4?v=04" type="video/mp4">
           <a href="studio/Etiennes-4090-1080p60.mp4">Play the 60-second film</a>
         </video>
-        <aside aria-label="Prism offscreen throughput and 4K image checks">
-          <h4>Défilé &nbsp; / &nbsp; RTX 4090</h4>
-          <div><strong>796.49<small> FPS</small></strong><span>Offscreen · Full Cinema replay</span></div>
-          <div><strong>5,665<small> / 5,665</small></strong><span>RGB matches with Studio at 4K</span></div>
-          <a class="jump" href="#prism-check">See the image checks <span>↓</span></a>
+        <aside aria-label="Film settings and offscreen replay speed">
+          <h4>Défilé &nbsp; / &nbsp; Hybrid + Tube</h4>
+          <div><strong>4K<small> / 60 fps</small></strong><span>Native master · Camera 0 · RTX 4090</span></div>
+          <div id="film-counter"><strong>285.80<small> FPS</small></strong><span>Average for a separate offscreen replay with three frames in flight. The counter tracks 60-frame windows before encoding.</span></div>
+          <a class="jump" href="#motion">Moving figures test <span>↓</span></a>
         </aside>
       </div>
       <div class="caption film-caption"><span>Défilé · 60 seconds · 1080p60 playback</span>
-        <span><a href="studio/Etiennes-4090-1080p60.mp4" download>1080p ↓</a><a href="https://github.com/therealshulgin/Etiennes/releases/download/defile/Etiennes-Defile-4K60.mp4">4K60 · 630 MB ↓</a><a href="#replay">FPS explained ↓</a></span>
+        <span><a href="studio/Etiennes-4090-1080p60.mp4" download>1080p ↓</a><a href="https://github.com/therealshulgin/Etiennes/releases/download/defile/Etiennes-Defile-4K60.mp4">4K60 · 624 MB ↓</a></span>
       </div>
 
+      <section id="motion" aria-labelledby="motion-title">
+        <div class="eyebrow"><span>Study 04 / RTX 4090</span><span>Camera 1 · 4,096 lamps · 4K output</span></div>
+        <div class="two">
+          <h2 id="motion-title">The gallery<br><em>in motion.</em></h2>
+          <p>Each renderer visits the same 3,600 poses three times. Across the minute, Etienne's used 65.7% less median GPU time than our DXR path tracer with NVIDIA Ray Reconstruction (RR) Native and 27.2% less than the same tracer with RR Quality.</p>
+        </div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Study 04 timing results. Scroll horizontally for all columns.">
+          <table aria-label="RTX 4090 moving gallery at 3840 × 2160 output">
+            <thead>
+              <tr><th scope="col">60-second cycle</th><th scope="col">Input</th><th scope="col">Median GPU ms</th><th scope="col">P95 ms</th><th scope="col">GPU-equiv. FPS</th><th scope="col">Offscreen FPS</th></tr>
+            </thead>
+            <tbody>
+              <tr class="selected"><th scope="row">Etienne's · Hybrid + Tube</th><td>3840 × 2160</td><td>3.322</td><td>4.729</td><td>301.0</td><td>261.1</td></tr>
+              <tr><th scope="row">DXR + NVIDIA DLSS Ray Reconstruction Native</th><td>3840 × 2160</td><td>9.699</td><td>11.575</td><td>103.1</td><td>89.5</td></tr>
+              <tr><th scope="row">DXR + NVIDIA DLSS Ray Reconstruction Quality</th><td>2560 × 1440</td><td>4.564</td><td>6.360</td><td>219.1</td><td>168.0</td></tr>
+              <tr><th scope="row">Unreal Engine 5.8.2 · RHI frame with MegaLights</th><td>3840 × 2160</td><td>10.183</td><td>15.378</td><td>98.2</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">GPU-equivalent FPS is 1,000 divided by the unrounded median GPU time in milliseconds. P95 is the median of three 95th percentiles. Offscreen FPS counts completed frames over elapsed time with one frame in flight, excluding display and encoding.</p>
+        <div class="scope-notes">
+          <div>
+            <h3>From 128 to 4,096 lamps</h3>
+            <p>Activating 32 times as many lamps added 0.415 ms to Etienne's median GPU time. This separate test repeats seconds 24–28 on a ceiling grid already sized for 4,096 lamps.</p>
+          </div>
+          <div>
+            <h3>What Unreal measures</h3>
+            <p>Unreal times the full engine GPU frame. Its MegaLights pass alone measured 3.149 ms. Materials, lighting and scheduling differ across renderers. Unreal reports no comparable offscreen rate here.</p>
+          </div>
+        </div>
+        <div class="sources">
+          <span>Study 04</span>
+          <a href="https://github.com/therealshulgin/Etiennes/blob/main/MOTION.md">Full report ↗</a>
+          <a href="data/motion4090/summary.csv" download>28 results ↓</a>
+          <a href="data/motion4090/trials.csv" download>Trial clocks ↓</a>
+          <a href="data/motion4090/frames.csv" download>Frame times ↓</a>
+        </div>
+      </section>
+
+      <section id="motion-compare" aria-labelledby="motion-compare-title">
+        <div class="eyebrow"><span>Study 04 / Image comparison</span><span>Matching crops · 704 × 576 pixels</span></div>
+        <div class="two">
+          <h2 id="motion-compare-title">Follow the<br><em>shadow.</em></h2>
+          <p id="motion-cue" aria-live="polite">At 42 seconds, look at the shadow of the fingers on the hip. The gaps remain visible in Etienne's. RR Quality softens the edges of the fingers and their shadow.</p>
+        </div>
+        <div class="between" id="motion-controls" hidden>
+          <div class="toggle" role="group" aria-label="Capture time">
+            <button type="button" data-pose="00">00 s · Opening</button>
+            <button type="button" data-pose="27">27 s · Wave</button>
+            <button type="button" data-pose="42">42 s · Fingers</button>
+          </div>
+          <div class="toggle" role="group" aria-label="Magnification across all five images">
+            <button type="button" data-detail="full">Full crop</button>
+            <button type="button" data-detail="close">2× detail</button>
+          </div>
+        </div>
+        <div id="motion-strip" data-time="42">
+          <a href="motion/etiennes-42.png" data-renderer="etiennes">
+            <span><img src="motion/etiennes-42.png" width="704" height="576" loading="lazy" alt="Hand and shadow on the hip at 42 seconds"></span>
+            <strong>Etienne's</strong><small>Hybrid + Tube</small>
+          </a>
+          <a href="motion/native-42.png" data-renderer="native">
+            <span><img src="motion/native-42.png" width="704" height="576" loading="lazy" alt="Hand and shadow on the hip at 42 seconds"></span>
+            <strong>DXR + RR Native</strong><small>2160p input</small>
+          </a>
+          <a href="motion/quality-42.png" data-renderer="quality">
+            <span><img src="motion/quality-42.png" width="704" height="576" loading="lazy" alt="Hand and shadow on the hip at 42 seconds"></span>
+            <strong>DXR + RR Quality</strong><small>1440p input</small>
+          </a>
+          <a href="motion/megalights-42.png" data-renderer="megalights">
+            <span><img src="motion/megalights-42.png" width="704" height="576" loading="lazy" alt="Hand and shadow on the hip at 42 seconds"></span>
+            <strong>UE 5.8.2</strong><small>MegaLights</small>
+          </a>
+          <a href="motion/reference-42.png" data-renderer="reference">
+            <span><img src="motion/reference-42.png" width="704" height="576" loading="lazy" alt="Hand and shadow on the hip at 42 seconds"></span>
+            <strong>DXR reference</strong><small>512 samples per pixel</small>
+          </a>
+        </div>
+        <p class="fine">Open any image for the original PNG crop. The untimed reference holds the pose still while the DXR tracer accumulates samples. These images show differences in shading and edge detail. Assessing flicker requires a moving sequence.</p>
+      </section>
+
       <section id="desktop" aria-labelledby="desktop-title">
-        <div class="eyebrow"><span>RTX 4090 / Fixed scene</span><span>4,096 lights · 3,840 × 2,160</span></div>
+        <div class="eyebrow"><span>Study 03 / Fixed gallery</span><span>RTX 4090 · 4,096 lights · 3,840 × 2,160</span></div>
         <div class="two"><h2 id="desktop-title">One view,<br><em>five timings.</em></h2>
-          <p>The first three rows time the current offscreen renderers at the fixed 24-second pose. The last two come from Study 02 on the same RTX 4090. NVIDIA Ray Reconstruction (RR) Quality takes a 2,560 × 1,440 input to 4K. Unreal’s timer covers its entire RHI GPU frame with MegaLights. That wider interval includes work beyond lighting.</p></div>
-        <div class="scroll" tabindex="0" role="region" aria-label="RTX 4090 current detailed results and earlier RR and engine timings"><table><thead><tr><th scope="col">4,096 lights · 4K</th><th scope="col">Study</th><th scope="col">Frames</th><th scope="col">Median ms</th><th scope="col">P95 ms</th><th scope="col">GPU-equiv. FPS</th></tr></thead><tbody><tr class="selected"><th scope="row">Prism · Detail</th><td>03 · current</td><td>280</td><td>1.1233</td><td>1.4653</td><td>890.21</td></tr><tr><th scope="row">Studio · Detail</th><td>03 · current</td><td>280</td><td>1.5636</td><td>1.9220</td><td>639.53</td></tr><tr><th scope="row">Raw DXR · 1 spp</th><td>03 · current</td><td>280</td><td>1.2749</td><td>1.6691</td><td>784.39</td></tr><tr><th scope="row">DXR + RR Quality</th><td>02 · earlier</td><td>280</td><td>4.4027</td><td>6.4102</td><td>227.13</td></tr><tr><th scope="row">UE 5.8.2 · RHI frame</th><td>02 · earlier</td><td>140</td><td>13.1162</td><td>14.7281</td><td>76.24</td></tr></tbody></table></div>
+          <p>In Study 03, the figures stay still. The first three rows time the fixed 24-second pose. The last two come from Study 02 on the same RTX 4090. NVIDIA Ray Reconstruction (RR) Quality takes a 2,560 × 1,440 input to 4K. Unreal’s timer covers its entire RHI GPU frame with MegaLights.</p></div>
+        <div class="scroll" tabindex="0" role="region" aria-label="RTX 4090 Study 03 detailed results and earlier RR and engine timings"><table><thead><tr><th scope="col">4,096 lights · 4K</th><th scope="col">Study</th><th scope="col">Frames</th><th scope="col">Median ms</th><th scope="col">P95 ms</th><th scope="col">GPU-equiv. FPS</th></tr></thead><tbody><tr class="selected"><th scope="row">Prism · Detail</th><td>03 · fixed</td><td>280</td><td>1.1233</td><td>1.4653</td><td>890.21</td></tr><tr><th scope="row">Studio · Detail</th><td>03 · fixed</td><td>280</td><td>1.5636</td><td>1.9220</td><td>639.53</td></tr><tr><th scope="row">Raw DXR · 1 spp</th><td>03 · fixed</td><td>280</td><td>1.2749</td><td>1.6691</td><td>784.39</td></tr><tr><th scope="row">DXR + RR Quality</th><td>02 · earlier</td><td>280</td><td>4.4027</td><td>6.4102</td><td>227.13</td></tr><tr><th scope="row">UE 5.8.2 · RHI frame with MegaLights</th><td>02 · earlier</td><td>140</td><td>13.1162</td><td>14.7281</td><td>76.24</td></tr></tbody></table></div>
         <p class="fine">GPU-equivalent FPS is 1,000 divided by the unrounded median GPU time in milliseconds. P95 gives the GPU time at the 95th percentile, using nearest rank. <a href="#desktop02">Earlier desktop results ↘</a></p>
         <div class="scope-notes">
           <div><h3>Prism and Studio</h3><p>Etienne's is a real-time lighting method. Studio and Prism are the two versions compared here. In the Défilé gallery, eight lights cast individual shadows. The remaining lamps share 128 shadow views. Prism optimizes the detailed shadows in Champ Studio. The fixed test uses Detail at 24 seconds with one frame in flight and mask 20.</p></div>
-          <div><h3>Raw path tracing</h3><p>The new DXR run traces one sample per pixel at native 4K with one diffuse bounce. It uses a frozen scene and raw frames without accumulation or denoising. Materials, visibility and light transport differ from Champ. Timing alone cannot establish equivalent image quality.</p></div>
+          <div><h3>Raw path tracing</h3><p>The Study 03 DXR run traces one sample per pixel at native 4K with one diffuse bounce. It uses a frozen scene and raw frames without accumulation or denoising. Materials, visibility and light transport differ from Champ. Timing alone cannot establish equivalent image quality.</p></div>
         </div>
         <div class="between"><h3>Seven light counts</h3><span class="eyebrow">Study 03 · Median GPU time</span></div>
         <div class="scroll" tabindex="0" role="region" aria-label="RTX 4090 fixed sweep at all lamp counts"><table><thead><tr><th scope="col">Lights</th><th scope="col">Prism ms</th><th scope="col">Studio ms</th><th scope="col">Raw DXR ms</th><th scope="col">Prism eq. FPS</th><th scope="col">Studio eq. FPS</th><th scope="col">DXR eq. FPS</th></tr></thead><tbody><tr><th scope="row">1</th><td>0.6287</td><td>1.1336</td><td>1.1725</td><td>1,590.49</td><td>882.17</td><td>852.89</td></tr><tr><th scope="row">128</th><td>0.9032</td><td>1.3773</td><td>1.1837</td><td>1,107.21</td><td>726.07</td><td>844.78</td></tr><tr><th scope="row">256</th><td>0.9518</td><td>1.3906</td><td>1.1919</td><td>1,050.65</td><td>719.13</td><td>838.97</td></tr><tr><th scope="row">512</th><td>0.9748</td><td>1.4120</td><td>1.2052</td><td>1,025.80</td><td>708.21</td><td>829.70</td></tr><tr><th scope="row">1,024</th><td>1.0199</td><td>1.4546</td><td>1.2288</td><td>980.48</td><td>687.49</td><td>813.80</td></tr><tr><th scope="row">2,048</th><td>1.1028</td><td>1.5421</td><td>1.2544</td><td>906.74</td><td>648.45</td><td>797.19</td></tr><tr class="selected"><th scope="row">4,096</th><td>1.1233</td><td>1.5636</td><td>1.2749</td><td>890.21</td><td>639.53</td><td>784.39</td></tr></tbody></table></div>
@@ -122,19 +203,19 @@
         </details>
       </section>
       <section id="replay">
-        <div class="eyebrow"><span>RTX 4090 / Measured throughput</span><span>4,096 lights · Offscreen</span></div>
+        <div class="eyebrow"><span>Study 03 / RTX 4090 throughput</span><span>4,096 lights · Offscreen</span></div>
         <div class="two"><h2>All 3,600<br><em>frames.</em></h2><p>Prism completed 796.49 frames per second offscreen in the full 3,600-frame replay. The shorter Cinema test reached 800.24 FPS. The fixed test reached 723.11 FPS with one frame in flight.</p></div>
         <div class="dark p-night">
           <div class="between"><h3>Frames completed</h3><span class="eyebrow">4K · Studio and Prism</span></div>
           <div class="scroll" tabindex="0" role="region" aria-label="RTX 4090 fixed and moving rates including full replay"><table><thead><tr><th scope="col">Test · 4,096 lights</th><th scope="col">Depth</th><th scope="col">Median ms</th><th scope="col">P95 ms</th><th scope="col">GPU-equiv. FPS</th><th scope="col">Queue FPS</th><th scope="col">Host FPS</th></tr></thead><tbody><tr><th scope="row">Studio · fixed</th><td>1</td><td>1.5636</td><td>1.9220</td><td>639.53</td><td>537.74</td><td>537.34</td></tr><tr class="selected"><th scope="row">Prism · fixed</th><td>1</td><td>1.1233</td><td>1.4653</td><td>890.21</td><td>723.83</td><td>723.11</td></tr><tr><th scope="row">Raw DXR · fixed</th><td>1</td><td>1.2749</td><td>1.6691</td><td>784.39</td><td>662.97</td><td>—</td></tr><tr><th scope="row">Studio · Cinema</th><td>3</td><td>1.5708</td><td>2.2528</td><td>636.61</td><td>580.61</td><td>579.74</td></tr><tr class="selected"><th scope="row">Prism · Cinema</th><td>3</td><td>1.1284</td><td>1.6476</td><td>886.17</td><td>802.31</td><td>800.24</td></tr><tr class="selected"><th scope="row">Prism · full replay</th><td>3</td><td>1.1366</td><td>1.6876</td><td>879.79</td><td>796.54</td><td>796.49</td></tr></tbody></table></div>
           <p class="fine">Queue FPS divides the frame count by the total GPU timestamp span across batches, including gaps within each batch. Host FPS counts completed offscreen frames over elapsed wall time through the final GPU wait. The fixed DXR sweep records no wall clock for the batch. The tests exclude display, game simulation and video encoding.</p>
         </div>
-        <p class="fine">Cinema uses mask 52 with 4,096 lamps and up to three frames in flight. Each of two rounds samples the 60-second lighting cycle in 140 evenly spaced steps. The separate replay renders every pose before encoding. Changing the queue depth and lighting together prevents isolating the cost of motion. The film plays at 60 fps. <a href="data/prism4090/replay.csv">Full replay counters ↗</a></p>
+        <p class="fine">Cinema uses mask 52 with 4,096 lamps and up to three frames in flight. Each of two rounds samples the 60-second lighting cycle in 140 evenly spaced steps. The Prism replay renders every pose. The counter in the current film comes from a separate Hybrid + Tube replay. Changing the queue depth and lighting together prevents isolating the cost of motion. <a href="data/prism4090/replay.csv">Full replay counters ↗</a></p>
         <details><summary>Where the frame time goes at 4,096 lights</summary>
           <div class="scroll" tabindex="0" role="region" aria-label="RTX 4090 lighting, models, resolve and CPU costs"><table><thead><tr><th scope="col">Run</th><th scope="col">Lighting ms</th><th scope="col">Models ms</th><th scope="col">Resolve ms</th><th scope="col">CPU submit ms</th><th scope="col">Round gap ms</th></tr></thead><tbody><tr><th scope="row">Studio · Detail</th><td>0.996</td><td>0.154</td><td>0.414</td><td>0.073</td><td>0.000</td></tr><tr class="selected"><th scope="row">Prism · Detail</th><td>0.664</td><td>0.080</td><td>0.380</td><td>0.073</td><td>0.002</td></tr><tr><th scope="row">Studio · Cinema</th><td>1.002</td><td>0.154</td><td>0.416</td><td>0.079</td><td>0.003</td></tr><tr class="selected"><th scope="row">Prism · Cinema</th><td>0.667</td><td>0.080</td><td>0.381</td><td>0.075</td><td>0.004</td></tr></tbody></table></div>
           <p>Lighting includes field preparation and shadows. Models include the reflection. Resolve combines the room, fixtures and reflections. Each pass has its own median, so the values need not sum to the frame median. CPU submission can overlap GPU work. The round gap is the absolute difference between the two GPU medians.</p>
         </details>
-        <div class="sources" aria-label="Current desktop source files"><span>RTX 4090 · Study 03</span><a href="data/prism4090/cross.csv" download>Paired results ↗</a><a href="data/prism4090/cross-frames.csv" download>Paired frames ↗</a><a href="data/prism4090/summary.csv" download>Sustained test ↗</a><a href="data/prism4090/exact.csv" download>Cinema RGB ↗</a><a href="data/prism4090/replay.csv" download>Full replay ↗</a><a href="data/prism4090/classic.csv" download>Classic RGB ↗</a><a href="data/prism4090/matrix.csv" download>Still matrix ↗</a><a href="data/prism4090/proof.json" download>Check totals ↗</a><a href="data/prism4090/cross-sensors.csv" download>Paired sensors ↗</a><a href="data/prism4090/samples.csv" download>Sustained frames ↗</a><a href="data/prism4090/runs.csv" download>Individual runs ↗</a><a href="data/prism4090/telemetry.csv" download>Telemetry ↗</a></div>
+        <div class="sources" aria-label="Study 03 desktop source files"><span>RTX 4090 · Study 03</span><a href="data/prism4090/cross.csv" download>Paired results ↗</a><a href="data/prism4090/cross-frames.csv" download>Paired frames ↗</a><a href="data/prism4090/summary.csv" download>Sustained test ↗</a><a href="data/prism4090/exact.csv" download>Cinema RGB ↗</a><a href="data/prism4090/replay.csv" download>Full replay ↗</a><a href="data/prism4090/classic.csv" download>Classic RGB ↗</a><a href="data/prism4090/matrix.csv" download>Still matrix ↗</a><a href="data/prism4090/proof.json" download>Check totals ↗</a><a href="data/prism4090/cross-sensors.csv" download>Paired sensors ↗</a><a href="data/prism4090/samples.csv" download>Sustained frames ↗</a><a href="data/prism4090/runs.csv" download>Individual runs ↗</a><a href="data/prism4090/telemetry.csv" download>Telemetry ↗</a></div>
       </section>
       <section id="prism-check">
         <div class="eyebrow"><span>Studio and Prism / Image checks</span><span>Native 4K &nbsp; / &nbsp; RGB8</span></div>
@@ -208,7 +289,7 @@
         <div class="dark p-night">
           <div class="between"><h3>Studio at 4,096 lights</h3><span class="eyebrow">4K · Depth 3</span></div>
           <div class="scroll" tabindex="0" role="region" aria-label="Desktop RTX 4090 Studio throughput at 4K"><table><thead><tr><th scope="col">Studio at 4,096</th><th scope="col">Median ms</th><th scope="col">P95 ms</th><th scope="col">GPU-equiv. FPS</th><th scope="col">Offscreen FPS</th></tr></thead><tbody><tr><th scope="row">Standard · 4</th><td>0.9708</td><td>1.2974</td><td>1,030.13</td><td>967.13</td></tr><tr><th scope="row">Detail · 20</th><td>1.5729</td><td>2.0767</td><td>635.78</td><td>583.43</td></tr><tr><th scope="row">Cinema · 52</th><td>1.5729</td><td>2.1873</td><td>635.78</td><td>582.21</td></tr></tbody></table></div>
-          <p class="fine">This earlier desktop run used a GeForce RTX 4090, a Ryzen 9 7950X and driver 621.01. Studio allowed three frames in flight. Standard and Detail used the fixed pose at 24 seconds. Cinema sampled the minute in 140 steps per round. Two rounds each followed 64 warm-ups with 140 recorded frames. Offscreen FPS counts completed frames over total wall time, including waits. The separate replay at all 3,600 poses measured 574.11 offscreen FPS, with a median of 1.585 ms per frame. Presentation and encoding fall outside the timer. The film plays at 60 fps.</p>
+          <p class="fine">This earlier desktop run used a GeForce RTX 4090, a Ryzen 9 7950X and driver 621.01. Studio allowed three frames in flight. Standard and Detail used the fixed pose at 24 seconds. Cinema sampled the minute in 140 steps per round. Two rounds each followed 64 warm-ups with 140 recorded frames. Offscreen FPS counts completed frames over total wall time, including waits. The separate replay at all 3,600 poses measured 574.11 offscreen FPS, with a median of 1.585 ms per frame. Presentation and encoding fall outside the timer.</p>
         </div>
         <details><summary>Desktop Studio at seven light counts</summary>
           <div class="scroll" tabindex="0" role="region" aria-label="Desktop Studio Standard and Detail across seven lamp counts"><table><thead><tr><th scope="col">Lights</th><th scope="col">Standard ms</th><th scope="col">Detail ms</th><th scope="col">Standard FPS</th><th scope="col">Detail FPS</th></tr></thead><tbody><tr><th scope="row">1</th><td>0.6328</td><td>1.0844</td><td>1,432.63</td><td>827.73</td></tr><tr><th scope="row">128</th><td>0.6513</td><td>1.3865</td><td>1,378.14</td><td>662.74</td></tr><tr><th scope="row">256</th><td>0.6707</td><td>1.3978</td><td>1,357.16</td><td>657.10</td></tr><tr><th scope="row">512</th><td>0.7014</td><td>1.4203</td><td>1,286.55</td><td>644.66</td></tr><tr><th scope="row">1,024</th><td>0.7649</td><td>1.4633</td><td>1,192.59</td><td>631.02</td></tr><tr><th scope="row">2,048</th><td>0.8909</td><td>1.5514</td><td>1,017.75</td><td>587.50</td></tr><tr class="selected"><th scope="row">4,096</th><td>0.9708</td><td>1.5729</td><td>967.13</td><td>583.43</td></tr></tbody></table></div>
@@ -340,7 +421,7 @@
           <h3>The ceiling in motion</h3>
           <p>At 4K with 4,096 lights, each run samples the full 32-second wave in 140 steps. These are simulation times. The wall clock measures how quickly the renderer processes those poses.</p>
         </div>
-        <div class="scroll" id="motion" tabindex="0" aria-label="Measured offscreen throughput in motion"></div>
+        <div class="scroll" id="motion02" tabindex="0" aria-label="Study 02 measured offscreen throughput in motion"></div>
       </div>
     </div>
   </section>
@@ -464,7 +545,7 @@
         <h3>Sampling the minute at 4K</h3>
         <p id="cinemaRate"></p>
       </div>
-      <p class="fine">Studio mask 52 · Each of two rounds samples the full 60-second cycle in 140 steps at queue depth three. The measurement excludes video capture and encoding. The film plays at 60 fps. Open a still to see the 1,280 × 720 preview.</p>
+      <p class="fine">Studio mask 52 · Each of two rounds samples the full 60-second cycle in 140 steps at queue depth three. The measurement excludes video capture and encoding. Open a still to see the 1,280 × 720 preview.</p>
     </div>
   </section>
   <div class="wrap">
@@ -536,8 +617,8 @@
 </main>
 <footer><div class="wrap head">
   <a class="brand" href="#top"><svg aria-hidden="true"><use href="#sun"/></svg>CHAMP<span>12</span></a>
-  <span>Défilé / Studies 03 and 02</span>
-  <div class="footer-links"><a href="https://github.com/therealshulgin/Etiennes">Source code ↗</a><a href="https://github.com/therealshulgin/Etiennes/blob/main/REPORT.md">Report ↗</a><a href="https://github.com/therealshulgin/Etiennes/blob/main/LICENSE-CODE.md">License ↗</a></div>
+  <span>Défilé / Studies 04, 03 and 02</span>
+  <div class="footer-links"><a href="https://github.com/therealshulgin/Etiennes">Source code ↗</a><a href="https://github.com/therealshulgin/Etiennes/blob/main/MOTION.md">Study 04 ↗</a><a href="https://github.com/therealshulgin/Etiennes/blob/main/REPORT.md">Study 03 ↗</a><a href="https://github.com/therealshulgin/Etiennes/blob/main/LICENSE-CODE.md">License ↗</a></div>
   <a href="#top">Back to top ↑</a>
 </div></footer>
 </body>

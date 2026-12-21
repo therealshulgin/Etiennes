@@ -1,4 +1,39 @@
-# Etienne's
+# Etienne's · Developer guide
+
+## Quick start
+
+Choose one command below in PowerShell from the **repository root**. Each builds only the selected sample. Omit `-Run` to compile without starting the program.
+
+Use Windows x64, Visual Studio or Build Tools with **Desktop development with C++** (MSVC C++20 and C17), and the Windows SDK with DXC. Running either sample requires hardware Direct3D 12, feature level 12_0 and Shader Model 6.0. Prism also requires hardware logic operations. The two samples use the bundled assets and build locally without Python, Unreal Engine or a separate graphics SDK.
+
+### Play the gallery
+
+```powershell
+.\tools\quickstart.ps1 -Target Viewer -Run
+```
+
+This launches the [Prism viewer](Champ12/Prism/README.md) at 1920 × 1080 with the 60-second Cinema cue. The opening is intentionally dark. Press **F2** for FPS, **Space** to pause, **H** to compare shadows and **Esc** to exit. To replay without rebuilding, run `.\src\Champ12\Prism\studio\bin\ChampStudio.exe --live --cinema --width 1920 --height 1080`.
+
+### Render from C
+
+```powershell
+.\tools\quickstart.ps1 -Target CExample -Run
+```
+
+The [C example](Champ12/sdk/README.md) builds a DLL and a small host program. It prints the path to a new 3840 × 2160 PNG in `src/Champ12/sdk/demo/`. This sample uses the base renderer's 32-second cycle. Its lighting and timing differ from the Prism viewer.
+
+### Find the relevant code
+
+| What you want to inspect | File or guide |
+| --- | --- |
+| The path from lamp positions to group colors and centers | [Field.hlsli](Champ12/Prism/shaders/Field.hlsli) |
+| Occlusion and direct lighting | [Visibility.hlsli](Champ12/Prism/shaders/Visibility.hlsli) |
+| The Direct3D 12 renderer and command recording | [renderer.cpp](Champ12/Prism/renderer.cpp) |
+| Calling the bundled scene from a host program | [C interface](Champ12/sdk/champ.h) and [sample](Champ12/sdk/example.c) |
+| Adding support for an external scene | [Roadmap](../ROADMAP.md) |
+| Building the comparison tools | [Full instructions below](#build-the-gallery-and-repeat-the-controls) |
+
+If a build cannot find `dxc.exe`, install the Windows SDK with DXC or put its x64 tools on PATH. If a viewer cannot load its resources, rerun the [quick start script](../tools/quickstart.ps1) and keep each executable beside its own shaders and scene files.
 
 ## Build the gallery and repeat the controls
 
@@ -6,7 +41,7 @@ The measured gallery uses a fixed camera, a mirror floor and 17 static figures. 
 
 ### Inspect the recorded results offline
 
-Run `python -B verify.py` from the repository root with Python 3.11 or later. This checks the recorded counters and comparison reports using the standard library. See the [technical report](../REPORT.md) for what each timer includes. No GPU or engine SDK is required for this step.
+Run `python -B verify.py` from the repository root with Python 3.11 or later. This checks the recorded counters and comparison reports using the standard library. See the [fixed gallery](../REPORT.md) and [moving gallery](../MOTION.md) reports for what each timer includes. Use `python -B benchmarks/motion_audit.py` to check only the moving study. The source below builds the fixed gallery. No GPU or engine SDK is required to verify the tables.
 
 ### Build on Windows x64
 
@@ -45,6 +80,8 @@ python -B optStudy/race.py plan
 For the 60-second wave, run `.\Prism\studio\bin\ChampStudio.exe --live --cinema`. F2 toggles FPS, H switches shadow modes, L switches the lighting cue and Esc closes the viewer. Close the viewer before benchmarking.
 
 ### Measure the 60-second replay
+
+These commands reproduce the earlier Study 03 Prism recording. The [Study 04 film](../MOTION.md#what-the-images-show) uses a separate experimental renderer.
 
 Run the following command from `src/Champ12` to time all 3,600 poses at 3840 × 2160 without encoding. The native exporter’s `--preview` flag permits other supported GPUs at the same resolution. Use a fresh CSV path.
 

@@ -15,7 +15,7 @@ from fractions import Fraction
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parent / 'docs/data/desktop'
+ROOT = Path(__file__).resolve().parents[1] / 'docs/data/desktop'
 COUNTS = (1, 128, 256, 512, 1024, 2048, 4096)
 FRAMES = 140
 QPC = 10_000_000

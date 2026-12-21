@@ -1,9 +1,8 @@
 """Audit this report offline with Python 3.11+ and the standard library.
 
-Run python verify.py from any directory. Studio and follow-up measurements are
-checked separately when supplied. No historical timing table is required.
-Image checks cover provenance, integrity and metric consistency. They do not
-decode RGB pixels or rerun any renderer.
+Run python -B verify.py from the repository root. Paths resolve from this file,
+so an absolute path also works. The checks cover recorded counters, summaries
+and image comparison records without running the renderers.
 """
 import csv
 import hashlib
@@ -16,6 +15,8 @@ import zlib
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
+
+from benchmarks import desktop_audit, motion_audit, pair_windows, prism_audit
 
 DOCS = Path(__file__).resolve().parent / "docs"
 COUNTS = (1, 128, 256, 512, 1024, 2048, 4096)
@@ -465,12 +466,10 @@ def main():
         verify_studio(metadata)
     if supplied("context.csv", "context-frames.csv", "context-evidence.txt"):
         verify_context(metadata)
-    from prism_audit import main as prism_audit
-    prism_audit()
-    from pair_windows import check as verify_windows
-    verify_windows()
-    from desktop_audit import audit
-    audit()
+    prism_audit.main()
+    pair_windows.check()
+    desktop_audit.audit()
+    motion_audit.audit()
 
 
 if __name__ == "__main__":

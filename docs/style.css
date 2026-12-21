@@ -258,7 +258,37 @@ footer .head{min-height:88px}
   td,th,tbody th,thead th{font-size:8pt;white-space:normal;padding:5px}
 }
 
-/* Study 03 */
+/* Study 04 */
+#motion tbody tr:last-child>*{border-top:2px solid #78807a}
+#motion th:first-child{white-space:normal;min-width:190px}
+#motion-compare .two{margin-bottom:28px}
+#motion-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 10px;margin-top:18px}
+#motion-strip a{display:block;min-width:0}
+#motion-strip a:hover{opacity:1;text-decoration:none}
+#motion-strip span{display:block;overflow:hidden;background:var(--line)}
+#motion-strip img{display:block;width:100%;height:auto;transform-origin:50% 50%}
+#motion-strip.close img{transform:scale(2)}
+#motion-strip[data-time="27"] img{transform-origin:39% 60%}
+#motion-strip[data-time="42"] img{transform-origin:78% 30%}
+#motion-strip strong{display:block;font-size:15px;line-height:1.3;letter-spacing:-.02em;margin-top:10px}
+#motion-strip strong:after{content:" ↗";color:var(--teal);font:13px var(--mono)}
+#motion-strip a:hover strong{text-decoration:underline;text-underline-offset:3px}
+#motion-strip small{display:block;margin-top:3px;color:var(--muted);font:12px/1.4 var(--mono)}
+@media(max-width:940px){
+  #motion-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:610px){
+  #motion-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #motion-strip strong{font-size:13px}
+  #motion-strip small{font-size:11px}
+  #motion-controls button{padding:10px 7px;font-size:12px}
+  #motion-controls .toggle:first-child{width:100%}
+  #motion-controls .toggle:first-child button{flex:1;padding-inline:0}
+  #motion th:first-child{min-width:120px;max-width:38vw}
+  .footer-links{flex-wrap:wrap}
+}
+
+/* Gallery and Study 03 */
 #p-name{font-size:clamp(72px,10.5vw,150px);white-space:nowrap;line-height:1.04}
 #p-name em{letter-spacing:-.032em}
 .method-sub{text-wrap:balance;font-size:clamp(21px,1.9vw,29px);letter-spacing:-.035em;line-height:1.16;max-width:31ch;margin:18px 0 5px}

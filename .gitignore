@@ -12,6 +12,7 @@ __pycache__/
 *.exp
 *.lib
 src/**/bin/
+src/Champ12/sdk/demo/
 src/**/obj/
 src/**/measurements/
 src/**/runs/

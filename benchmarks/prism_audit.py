@@ -2,7 +2,13 @@
 from pathlib import Path
 from datetime import datetime
 import math,statistics,collections,json,csv,hashlib
-DATA=Path(__file__).resolve().parent/'docs/data'
+
+if __package__:
+    from .desktop_audit import replay_metrics
+else:
+    from desktop_audit import replay_metrics
+
+DATA=Path(__file__).resolve().parents[1]/'docs/data'
 LAPTOP='NVIDIA GeForce RTX 3080 Laptop GPU'
 DESKTOP='NVIDIA GeForce RTX 4090'
 COUNTS=(1,128,256,512,1024,2048,4096)
@@ -387,7 +393,6 @@ def race_audit(folder,proof):
     return adapter,last_qpc
 
 def audit(folder,gpu):
-    from desktop_audit import replay_metrics
     proof=inventory(folder,gpu)
     print(f"{gpu}, driver {proof['driver']}")
     pictures(folder,proof)

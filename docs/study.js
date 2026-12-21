@@ -57,6 +57,31 @@
     update(initial);
   }
 
+  // The five images share one capture time and one point of interest.
+  const strip = $('motion-strip');
+  const poses = {
+    '00': ['Face and torso lit by the first amber lights at 0 seconds',
+      "At the opening, trace the shadow under the chin and across the chest. Etienne's leaves these areas darker than the offline DXR reference."],
+    '27': ['Blue light across the shoulder at 27 seconds',
+      "At 27 seconds, compare the cyan light under the arm with the bright side of the shoulder. The wall also reveals the different room materials in Unreal."],
+    '42': [strip.querySelector('img').alt, $('motion-cue').textContent]
+  };
+  controls('pose', '42', time => {
+    if (time === strip.dataset.time) return;
+    const [alt, cue] = poses[time];
+    strip.dataset.time = time;
+    for (const link of strip.querySelectorAll('a')) {
+      const file = 'motion/' + link.dataset.renderer + '-' + time + '.png';
+      const image = link.querySelector('img');
+      link.href = file;
+      image.alt = alt;
+      image.src = file;
+    }
+    text('motion-cue', cue);
+  });
+  controls('detail', 'full', level => strip.classList.toggle('close', level === 'close'));
+  $('motion-controls').hidden = false;
+
   // Keep the original raster files intact. Both layers share every transform.
   const divider = $('slider');
   const help = $('load').textContent;
@@ -213,7 +238,7 @@
   });
   const moving = motion.filter(r => +r.width === 3840 && +r.depth === 3 && +r.lights === 4096);
   $('moving').hidden = !moving.length;
-  table('motion',['Renderer','FPS','Wall ms','GPU ms','GPU P95 ms'],
+  table('motion02',['Renderer','FPS','Wall ms','GPU ms','GPU P95 ms'],
     moving.map(r => [label[r.mode],fmt(r.fps),fmt(wall(r)),fmt(r.median_ms),fmt(r.p95_ms)]));
 
   // Small geometric diagrams are schematic, independent of the timing data.

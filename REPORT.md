@@ -85,7 +85,7 @@ Queue FPS divides the frame count by the total GPU timestamp span across batches
 
 [![The moving canopy at 46 seconds, illustrated with the matching Studio still](docs/studio/cinema-46.jpg)](https://therealshulgin.github.io/Etiennes/#film)
 
-The film comes from the RTX 4090 Prism run. The web copy plays at 1080p60, downscaled from the 4K60 master. Its counter reports rolling offscreen throughput during a separate native 4K replay.
+The still above illustrates the Study 03 replay. The project page now plays the [Study 04 film](MOTION.md#what-the-images-show), which uses Hybrid + Tube and a separate offscreen counter. The Prism measurements here refer to the earlier recording.
 
 ## Studio and Prism / Image checks
 
@@ -309,7 +309,7 @@ Startup builds the lists and reads the camera visibility map back once. Timed fr
 
 From the extracted report folder, run `python -B verify.py` with Python 3.11 or later. The standard-library verifier checks recorded counters, summaries and image comparison records. It reads the pre-encoding checks without rendering the frames again.
 
-[Main verifier](verify.py) · [Prism checks](prism_audit.py) · [Desktop checks](desktop_audit.py) · [Desktop table inventory](docs/data/desktop/sha256.txt)
+[Main verifier](verify.py) · [Prism checks](benchmarks/prism_audit.py) · [Desktop checks](benchmarks/desktop_audit.py) · [Desktop table inventory](docs/data/desktop/sha256.txt)
 
 ---
 

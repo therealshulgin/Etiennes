@@ -3,7 +3,7 @@ import csv, statistics, math, hashlib
 from pathlib import Path
 from collections import defaultdict
 
-DATA=Path(__file__).resolve().parent/'docs/data'
+DATA=Path(__file__).resolve().parents[1]/'docs/data'
 def rows(file):
     with (DATA/file).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 
