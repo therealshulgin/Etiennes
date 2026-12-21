@@ -2,13 +2,18 @@
 
 **4,096 moving lights. Seventeen figures. One minute in a gallery.**
 
-[**Watch Défilé ↗**](https://therealshulgin.github.io/Etiennes/#film) · [Download 4K60](https://github.com/therealshulgin/Etiennes/releases/download/defile/Etiennes-Defile-4K60.mp4) · [Interactive benchmarks](https://therealshulgin.github.io/Etiennes/#desktop) · [Build the demo](src/README.md) · [Field notes · PDF](https://therealshulgin.github.io/Etiennes/field-notes.pdf)
+[**Project page ↗**](https://therealshulgin.github.io/Etiennes/) · [Film with sound](https://therealshulgin.github.io/Etiennes/#film) · [Download 4K60](https://github.com/therealshulgin/Etiennes/releases/download/defile/Etiennes-Defile-4K60.mp4) · [Benchmarks](https://therealshulgin.github.io/Etiennes/#desktop) · [Build guide](src/README.md) · [Field notes · PDF](https://therealshulgin.github.io/Etiennes/field-notes.pdf)
 
-[![Défilé at 46 seconds on the RTX 4090. Amber and violet lamps rise in waves above seventeen figures.](docs/studio/prism-4090.jpg)](https://therealshulgin.github.io/Etiennes/#film)
-
-*Défilé at 46 seconds, rendered on an RTX 4090. The web player streams the full minute at 1080p60. The [4K60 master](https://github.com/therealshulgin/Etiennes/releases/download/defile/Etiennes-Defile-4K60.mp4) is 630 MB.*
+<a href="https://therealshulgin.github.io/Etiennes/studio/defile-silent.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="docs/studio/defile-preview.avif">
+    <img src="docs/studio/prism-4090.jpg" width="100%" alt="Play Défilé without sound. A wave of 4,096 lights moves over seventeen figures for 60 seconds.">
+  </picture>
+</a>
 
 Etienne's renders this scene at **native 4K in 1.123 ms** of median GPU time on an RTX 4090 at the fixed 24-second pose. Across the moving sequence the renderer completed **796.49 frames per second** offscreen. The counter in the film shows the rolling 60-frame average before encoding.
+
+In our 4K gallery benchmark, Etienne's outperformed the real-time ray tracing configurations we tested, using **11.89% less GPU time than raw DXR path tracing**. In separate tests on the same GPU, DXR with NVIDIA Ray Reconstruction took 4.403 ms and Unreal Engine 5’s MegaLights pass took 6.759 ms. These timings cover different workloads. The optimized renderer matched **every RGB pixel** of the Studio reference across all 3,600 frames.
 
 [Direct3D 12](src/Champ12/Prism/) · [Direct3D 11](src/Champ/Defile/) · [Raw DXR](src/Bench/PT/) · [Technical report](REPORT.md) · [Measurements](docs/data/)
 
@@ -32,7 +37,7 @@ The benchmark calls the reference build **Studio** and the optimized build **Pri
 | Studio · Detail | 03 · current | 280 | 1.5636 | 1.9220 | 639.53 |
 | Raw DXR · 1 spp | 03 · current | 280 | 1.2749 | 1.6691 | 784.39 |
 | DXR + RR Quality | 02 · earlier | 280 | 4.4027 | 6.4102 | 227.13 |
-| UE 5.8.2 · RHI frame | 02 · earlier | 140 | 13.1162 | 14.7281 | 76.24 |
+| UE 5.8.2 · RHI frame (MegaLights) | 02 · earlier | 140 | 13.1162 | 14.7281 | 76.24 |
 
 The first three rows use the same fixed pose. Studio and Prism share the same rendering objective. Raw DXR traces one camera sample and a diffuse bounce without denoising. The earlier tests used NVIDIA Ray Reconstruction from 1440p and a broader Unreal Engine GPU frame with MegaLights. The separate MegaLights pass took 6.759 ms and can overlap other work.
 
@@ -57,13 +62,13 @@ The sweep pooled two 140-frame rounds after 64 warmups each. In a separate alter
 
 </details>
 
-## What the image checks prove
+## Quality?
 
 Prism and Studio matched every RGB8 pixel in **5,665 comparisons on each GPU** before encoding. Each device ran 3,600 Cinema frames, 1,920 Classic frames and 145 additional checks. This measures agreement with Studio’s detailed mode. The test does not establish physical accuracy or visual parity with path tracing or Unreal.
 
 The optimization adds **28.51 MiB** of scene data. On the RTX 4090, preparing camera visibility took **25.996 ms** at the median of 16 starts, outside the timed frames. Moving the camera or deforming the figures would require updated visibility data. The [laptop results](REPORT.md) also document thermal limits during those runs.
 
-## Run it yourself
+## How to
 
 1. Follow the [Windows build guide](src/README.md) to compile the gallery from C++ and HLSL. Launch `Prism/studio/bin/ChampStudio.exe --live --cinema` from `src/Champ12`. Press **F2** for live FPS, **H** for shadow quality and **Space** to pause the wave.
 2. Run `python -B verify.py` from the repository root with Python 3.11 or later to check the recorded timings and RGB comparison logs. The offline checks use the standard library and require no GPU.
